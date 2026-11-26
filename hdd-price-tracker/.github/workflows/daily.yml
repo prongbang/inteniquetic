@@ -1,0 +1,49 @@
+name: Daily Worldwide HDD Price Sync
+
+on:
+  schedule:
+    # Runs daily at 01:00 UTC (08:00 AM Bangkok time)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run daily HDD price tracker
+        env:
+          USE_DEMO_FALLBACK: "true"
+          AMAZON_TAG_US: ${{ secrets.AMAZON_TAG_US }}
+          AMAZON_TAG_UK: ${{ secrets.AMAZON_TAG_UK }}
+          AMAZON_TAG_DE: ${{ secrets.AMAZON_TAG_DE }}
+          AMAZON_TAG_JP: ${{ secrets.AMAZON_TAG_JP }}
+          AMAZON_CLIENT_ID: ${{ secrets.AMAZON_CLIENT_ID }}
+          AMAZON_CLIENT_SECRET: ${{ secrets.AMAZON_CLIENT_SECRET }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+          LAZADA_APP_KEY: ${{ secrets.LAZADA_APP_KEY }}
+          LAZADA_APP_SECRET: ${{ secrets.LAZADA_APP_SECRET }}
+          ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
+          ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
+          ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
+        run: cargo run --release
+
+      - name: Commit updated daily reports & price history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add output/ data/price_history.jsonl
+          git diff --staged --quiet || git commit -m "chore: daily HDD price update ($(date -u +%Y-%m-%d))"
+          git push

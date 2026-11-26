@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { Lock, ShieldCheck, Sparkles, Zap } from '@lucide/vue'
+import { HardDrive, Lock, ShieldCheck, Sparkles, Zap } from '@lucide/vue'
 import ProductSection from '@/components/launchpad/ProductSection.vue'
+import StorageDealsSection from '@/components/deals/StorageDealsSection.vue'
 
 const features = [
   {
@@ -46,6 +47,13 @@ const features = [
           >
             Explore products
           </a>
+          <a
+            href="#storage-deals"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20"
+          >
+            <HardDrive :size="16" />
+            HDD &amp; SSD Deals
+          </a>
         </div>
         <p class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-slate-200/80">
           <span class="inline-flex items-center gap-1.5"><ShieldCheck :size="14" /> No account required</span>
@@ -68,6 +76,8 @@ const features = [
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ feature.description }}</p>
       </div>
     </section>
+
+    <StorageDealsSection id="storage-deals" class="scroll-mt-20" />
 
     <ProductSection id="products" class="scroll-mt-20" />
   </main>
