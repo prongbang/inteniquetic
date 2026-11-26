@@ -1,22 +1,29 @@
-mod affiliate;
-mod config;
-mod fx;
-mod models;
-mod providers;
-mod report;
-mod storage;
+#[allow(dead_code)]
+pub mod affiliate;
+#[allow(dead_code)]
+pub mod config;
+#[allow(dead_code)]
+pub mod fx;
+#[allow(dead_code)]
+pub mod models;
+#[allow(dead_code)]
+pub mod providers;
+#[allow(dead_code)]
+pub mod report;
+#[allow(dead_code)]
+pub mod storage;
 
-use crate::affiliate::build_affiliate_url;
-use crate::config::{load_catalog, AppConfig};
-use crate::fx::FxRates;
-use crate::models::{DailyReport, EnrichedOffer, HddCatalogItem, PriceHistoryEntry};
-use crate::providers::aliexpress::AliExpressAffiliateProvider;
-use crate::providers::amazon::AmazonCreatorsProvider;
-use crate::providers::demo::DemoSnapshotProvider;
-use crate::providers::lazada::LazadaAffiliateProvider;
-use crate::providers::shopee::ShopeeAffiliateProvider;
-use crate::providers::PriceProvider;
-use crate::storage::{append_history, load_30d_stats};
+use crate::tracker::affiliate::build_affiliate_url;
+use crate::tracker::config::{load_catalog, AppConfig};
+use crate::tracker::fx::FxRates;
+use crate::tracker::models::{DailyReport, EnrichedOffer, HddCatalogItem, PriceHistoryEntry};
+use crate::tracker::providers::aliexpress::AliExpressAffiliateProvider;
+use crate::tracker::providers::amazon::AmazonCreatorsProvider;
+use crate::tracker::providers::demo::DemoSnapshotProvider;
+use crate::tracker::providers::lazada::LazadaAffiliateProvider;
+use crate::tracker::providers::shopee::ShopeeAffiliateProvider;
+use crate::tracker::providers::PriceProvider;
+use crate::tracker::storage::{append_history, load_30d_stats};
 use anyhow::Result;
 use chrono::Utc;
 use reqwest::Client;
@@ -41,8 +48,7 @@ fn compute_deal_badge(discount_pct: Option<f64>, is_30d_low: bool, price_per_tb_
     None
 }
 
-#[tokio::main]
-async fn main() -> Result<()> {
+pub async fn run_sync() -> Result<()> {
     let cfg = AppConfig::from_env();
     let catalog = load_catalog("config/catalog.json")?;
     let catalog_map: HashMap<String, &HddCatalogItem> = catalog

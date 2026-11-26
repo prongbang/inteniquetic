@@ -4,7 +4,7 @@ pub mod demo;
 pub mod lazada;
 pub mod shopee;
 
-use crate::models::{HddCatalogItem, RawOffer};
+use crate::tracker::models::{HddCatalogItem, RawOffer};
 use anyhow::Result;
 use async_trait::async_trait;
 

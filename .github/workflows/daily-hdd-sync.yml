@@ -23,6 +23,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Run daily HDD price tracker
+        working-directory: server
         env:
           USE_DEMO_FALLBACK: "true"
           AMAZON_TAG_US: ${{ secrets.AMAZON_TAG_US }}
@@ -38,12 +39,12 @@ jobs:
           ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
           ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
           ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
-        run: cargo run --release
+        run: cargo run --release -- sync-deals
 
       - name: Commit updated daily reports & price history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add output/ data/price_history.jsonl
+          git add server/output/ server/data/price_history.jsonl public/data/hdd-deals.json
           git diff --staged --quiet || git commit -m "chore: daily HDD price update ($(date -u +%Y-%m-%d))"
           git push

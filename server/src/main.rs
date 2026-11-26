@@ -1,3 +1,5 @@
+mod tracker;
+
 use std::{env, net::SocketAddr, path::PathBuf};
 
 use axum::{
@@ -50,6 +52,17 @@ async fn security_headers(request: Request, next: Next) -> Response {
 
 #[tokio::main]
 async fn main() {
+    if matches!(
+        env::args().nth(1).as_deref(),
+        Some("sync-deals") | Some("--sync-deals")
+    ) {
+        if let Err(err) = tracker::run_sync().await {
+            eprintln!("sync-deals failed: {err:#}");
+            std::process::exit(1);
+        }
+        return;
+    }
+
     let port: u16 = env::var("PORT")
         .ok()
         .and_then(|p| p.parse().ok())

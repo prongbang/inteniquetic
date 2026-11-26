@@ -1,5 +1,5 @@
-use crate::models::{HddCatalogItem, RawOffer, Region};
-use crate::providers::PriceProvider;
+use crate::tracker::models::{HddCatalogItem, RawOffer, Region};
+use crate::tracker::providers::PriceProvider;
 use anyhow::{anyhow, Result};
 use async_trait::async_trait;
 use chrono::Utc;

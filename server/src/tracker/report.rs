@@ -1,4 +1,4 @@
-use crate::models::DailyReport;
+use crate::tracker::models::DailyReport;
 use anyhow::Result;
 use std::fs;
 use std::path::Path;

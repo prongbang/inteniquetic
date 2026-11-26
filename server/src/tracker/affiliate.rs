@@ -1,5 +1,5 @@
-use crate::config::AffiliateConfig;
-use crate::models::RawOffer;
+use crate::tracker::config::AffiliateConfig;
+use crate::tracker::models::RawOffer;
 use chrono::Utc;
 use url::Url;
 
@@ -85,7 +85,7 @@ pub fn build_affiliate_url(offer: &RawOffer, cfg: &AffiliateConfig) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::models::Region;
+    use crate::tracker::models::Region;
     use std::collections::HashMap;
 
     #[test]

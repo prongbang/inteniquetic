@@ -1,4 +1,4 @@
-use crate::models::{PriceHistoryEntry, Region};
+use crate::tracker::models::{PriceHistoryEntry, Region};
 use anyhow::Result;
 use chrono::{Duration, NaiveDate, Utc};
 use std::collections::HashMap;

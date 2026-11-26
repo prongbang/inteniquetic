@@ -1,4 +1,4 @@
-use crate::models::{HddCatalogItem, Region};
+use crate::tracker::models::{HddCatalogItem, Region};
 use anyhow::{Context, Result};
 use std::collections::HashMap;
 use std::env;
