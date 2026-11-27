@@ -7,9 +7,12 @@ import PrivacyPage from '@/pages/PrivacyPage.vue'
 import HddPage from '@/pages/HddPage.vue'
 import { useRoute } from '@/lib/router'
 import { useLocale } from '@/composables/useLocale'
+import { initAnalytics, trackPageView } from '@/lib/analytics'
 
 const path = useRoute()
 const { locale } = useLocale()
+
+initAnalytics()
 
 const pageMetadata = {
   en: {
@@ -32,6 +35,7 @@ watchEffect(() => {
   document.documentElement.lang = locale.value
   document.title = title
   document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+  trackPageView(path.value, title)
 })
 </script>
 

@@ -23,6 +23,7 @@ import {
 import type { DriveType, RegionCode, StorageDealsReport, StorageOffer, UseCase } from '@/types/storageDeals'
 import { useLocale } from '@/composables/useLocale'
 import { isValidStorageDealsReport } from '@/lib/storageDeals'
+import { trackAffiliateClick } from '@/lib/analytics'
 
 type RegionFilter = 'ALL' | Exclude<RegionCode, 'GLOBAL'>
 type TypeFilter = 'ALL' | 'Hdd' | 'NvmeSsd'
@@ -452,6 +453,7 @@ function isNvme(dt: DriveType): boolean {
               target="_blank"
               rel="nofollow sponsored noopener"
               class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
+              @click="trackAffiliateClick(pick.offer, 'spotlight')"
             >
               {{ t.cta }}
               <ExternalLink :size="14" />
@@ -812,6 +814,7 @@ function isNvme(dt: DriveType): boolean {
               target="_blank"
               rel="nofollow sponsored noopener"
               class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-500"
+              @click="trackAffiliateClick(offer, 'list')"
             >
               {{ t.cta }}
               <ExternalLink :size="14" />

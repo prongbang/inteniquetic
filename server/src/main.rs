@@ -42,8 +42,12 @@ async fn security_headers(request: Request, next: Next) -> Response {
     headers.insert(
         header::CONTENT_SECURITY_POLICY,
         HeaderValue::from_static(
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; \
-             img-src 'self' data:; font-src 'self' data:; connect-src 'self'; \
+            "default-src 'self'; \
+             script-src 'self' https://www.googletagmanager.com; \
+             style-src 'self' 'unsafe-inline'; \
+             img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; \
+             font-src 'self' data:; \
+             connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; \
              object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
         ),
     );

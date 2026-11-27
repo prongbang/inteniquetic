@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink, HardDrive } from '@lucide/vue'
 import AppLink from '@/components/ui/AppLink.vue'
 import { useLocale } from '@/composables/useLocale'
 import { isValidStorageDealsReport } from '@/lib/storageDeals'
+import { trackAffiliateClick } from '@/lib/analytics'
 import type { StorageOffer } from '@/types/storageDeals'
 
 const { locale } = useLocale()
@@ -128,6 +129,7 @@ const flags: Record<string, string> = { US: '🇺🇸', TH: '🇹🇭', UK: '�
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
           class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-200 dark:hover:text-cyan-300"
+          @click="trackAffiliateClick(offer, 'home_top')"
         >
           {{ copy.deal }}
           <ExternalLink :size="14" />
