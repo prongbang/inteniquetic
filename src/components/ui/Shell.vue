@@ -129,12 +129,7 @@ function toggleTheme() {
       <div
         class="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
       >
-        <p>
-          &copy; 2026 INTENIQUETIC ·
-          <a href="mailto:dev.prongbang@gmail.com" class="hover:text-slate-700 dark:hover:text-slate-300"
-            >dev.prongbang@gmail.com</a
-          >
-        </p>
+        <p>&copy; 2026 INTENIQUETIC</p>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-medium">
           <AppLink to="/privacy" class="hover:text-slate-700 dark:hover:text-slate-300">{{ locale === 'th' ? 'นโยบายความเป็นส่วนตัว' : 'Privacy Policy' }}</AppLink>
           <AppLink to="/port" class="hover:text-slate-700 dark:hover:text-slate-300">{{ locale === 'th' ? 'คลังโปรเจกต์' : 'Developer Hub' }}</AppLink>
