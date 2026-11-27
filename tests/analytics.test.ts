@@ -3,8 +3,9 @@ import { isValidGa4MeasurementId, trackAffiliateClick, trackPageView } from '../
 import type { StorageOffer } from '../src/types/storageDeals'
 
 describe('GA4 analytics helper', () => {
-  test('validates GA4 measurement ID format', () => {
+  test('validates GA4 and GTM measurement ID formats', () => {
     expect(isValidGa4MeasurementId('G-ABC123XYZ')).toBe(true)
+    expect(isValidGa4MeasurementId('GTM-55HZXTRT')).toBe(true)
     expect(isValidGa4MeasurementId(' G-1A2B3C4D ')).toBe(true)
     expect(isValidGa4MeasurementId('')).toBe(false)
     expect(isValidGa4MeasurementId(undefined)).toBe(false)

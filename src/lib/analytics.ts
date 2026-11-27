@@ -9,15 +9,16 @@ declare global {
 
 export type AffiliatePlacement = 'spotlight' | 'list' | 'home_top'
 
-const GA4_ID_PATTERN = /^G-[A-Z0-9]+$/i
+const DEFAULT_ANALYTICS_ID = 'GTM-55HZXTRT'
+const ANALYTICS_ID_PATTERN = /^(?:G|GTM)-[A-Z0-9]+$/i
 let initialized = false
 
 export function isValidGa4MeasurementId(id: string | undefined): id is string {
-  return typeof id === 'string' && GA4_ID_PATTERN.test(id.trim())
+  return typeof id === 'string' && ANALYTICS_ID_PATTERN.test(id.trim())
 }
 
-function getMeasurementId(): string | null {
-  const raw = import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim()
+function getAnalyticsId(): string | null {
+  const raw = import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim() || DEFAULT_ANALYTICS_ID
   return isValidGa4MeasurementId(raw) ? raw : null
 }
 
@@ -31,20 +32,29 @@ export function initAnalytics(): boolean {
   if (initialized || typeof window === 'undefined' || typeof document === 'undefined') return false
   if (isLocalhost()) return false
 
-  const measurementId = getMeasurementId()
-  if (!measurementId) return false
+  const analyticsId = getAnalyticsId()
+  if (!analyticsId) return false
+
+  const isGtm = analyticsId.toUpperCase().startsWith('GTM-')
 
   window.dataLayer = window.dataLayer || []
   window.gtag = (...args: unknown[]) => {
     window.dataLayer?.push(args)
   }
 
+  if (isGtm) {
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+  }
   window.gtag('js', new Date())
-  window.gtag('config', measurementId, { send_page_view: false })
+  if (!isGtm) {
+    window.gtag('config', analyticsId, { send_page_view: false })
+  }
 
   const script = document.createElement('script')
   script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
+  script.src = isGtm
+    ? `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(analyticsId)}`
+    : `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsId)}`
   document.head.appendChild(script)
 
   initialized = true
