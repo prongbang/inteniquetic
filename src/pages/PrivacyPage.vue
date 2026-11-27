@@ -53,7 +53,7 @@ const content = computed(() =>
     </section>
     <section class="rounded-3xl border border-cyan-200/70 bg-gradient-to-br from-cyan-50 via-white to-slate-50 p-6 shadow-[0_12px_40px_-20px_rgba(8,145,178,0.35)] dark:border-cyan-900/70 dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950/40">
       <h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">{{ content.contactTitle }}</h2>
-      <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ content.contact }} <a href="mailto:dev.prongbang@gmail.com" class="font-semibold text-cyan-700 underline dark:text-cyan-300">dev.prongbang@gmail.com</a>.</p>
+      <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ content.contact }} <a href="mailto:info@inteniquetic.com" class="font-semibold text-cyan-700 underline dark:text-cyan-300">info@inteniquetic.com</a>.</p>
     </section>
   </main>
 </template>
