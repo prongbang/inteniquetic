@@ -4,6 +4,8 @@ export interface ProjectLink {
 
 export interface Category {
   name: string
+  nameTh: string
   description: string
+  descriptionTh: string
   links: ProjectLink[]
 }

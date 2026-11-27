@@ -8,8 +8,10 @@ import CategorySection from '@/components/launchpad/CategorySection.vue'
 import { getCategories } from '@/data/categories'
 import { filterLinks } from '@/lib/launchpad-utils'
 import { useLaunchpadState } from '@/composables/useLaunchpadState'
+import { useLocale } from '@/composables/useLocale'
 
 const { query, activeFilter, isCollapsed, toggleCollapsed } = useLaunchpadState()
+const { locale } = useLocale()
 
 const categories = getCategories()
 const filterNames = ['all', ...categories.map((c) => c.name)]
@@ -21,7 +23,11 @@ const visibleCategories = computed(() =>
         return null
       }
 
-      const links = filterLinks(category.name, category.links, query.value)
+      const categoryLabels = [category.name, ...(locale.value === 'th' ? [category.nameTh] : [])]
+      const queryMatchesCategory = categoryLabels.some((label) => label.toLowerCase().includes(query.value.trim().toLowerCase()))
+      const links = queryMatchesCategory
+        ? filterLinks(category.name, category.links, '')
+        : filterLinks(category.name, category.links, query.value, categoryLabels)
       if (links.length === 0) return null
 
       return { ...category, links }
@@ -40,11 +46,10 @@ const visibleCategories = computed(() =>
         <div class="absolute -bottom-20 right-0 h-48 w-48 rounded-full bg-blue-400 blur-3xl"></div>
       </div>
       <div class="relative">
-        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200/80">Developer Hub</p>
-        <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">Dev Launchpad</h1>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200/80">{{ locale === 'th' ? 'คลังโปรเจกต์' : 'Developer Hub' }}</p>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{{ locale === 'th' ? 'พื้นที่รวมเครื่องมือนักพัฒนา' : 'Dev Launchpad' }}</h1>
         <p class="mt-3 max-w-3xl text-sm text-slate-100/90 sm:text-base">
-          A modern catalog of projects, tools, and libraries. Search fast, filter by stack, and open workflows in one
-          click.
+          {{ locale === 'th' ? 'รวมโปรเจกต์ เครื่องมือ และไลบรารีไว้ในที่เดียว ค้นหาและกรองตามเทคโนโลยี แล้วเปิดดูได้ทันที' : 'A modern catalog of projects, tools, and libraries. Search fast, filter by stack, and open workflows in one click.' }}
         </p>
       </div>
       <FilterBar v-model="query" v-model:active-filter="activeFilter" :filter-names="filterNames" />
@@ -57,11 +62,11 @@ const visibleCategories = computed(() =>
     <section class="space-y-6">
       <Section
         v-if="visibleCategories.length === 0"
-        title="No results"
-        description="Try another keyword or reset the current filter."
+        :title="locale === 'th' ? 'ไม่พบผลลัพธ์' : 'No results'"
+        :description="locale === 'th' ? 'ลองใช้คำค้นหาอื่นหรือล้างตัวกรองปัจจุบัน' : 'Try another keyword or reset the current filter.'"
       >
         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
-          No projects matched your current search and category filter.
+          {{ locale === 'th' ? 'ไม่พบโปรเจกต์ที่ตรงกับคำค้นหาและหมวดหมู่ที่เลือก' : 'No projects matched your current search and category filter.' }}
         </p>
       </Section>
       <CategorySection

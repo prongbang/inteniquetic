@@ -1,7 +1,23 @@
 import type { Category } from '@/types/launchpad'
 
+const descriptionsTh: Record<string, string> = {
+  Rust: 'ไลบรารีและเครื่องมือ CLI/Library สำหรับ Rust',
+  GO: 'ไลบรารีและเครื่องมือสำหรับ Go, Fiber, Echo และงานด้านความปลอดภัย',
+  Flutter: 'ปลั๊กอินและวิดเจ็ตที่เน้นความปลอดภัย ประสิทธิภาพ และประสบการณ์ใช้งาน',
+  JavaScript: 'ไลบรารีเข้ารหัสสำหรับ JS/TS และเครื่องมือขนาดเล็ก',
+  Swift: 'เครื่องมือจัดเก็บข้อมูลอย่างปลอดภัย ไบโอเมตริก และป้องกันหน้าจอสำหรับ iOS',
+  Kotlin: 'คอมโพเนนต์ Android, MVI, ที่เก็บข้อมูล/ไบโอเมตริกที่ปลอดภัย และเครื่องมือ UI',
+  Program: 'แอปและสคริปต์แบบแยกเดี่ยว เช่น เครื่องมือ AI และสื่อ',
+}
+
 function category(name: string, description: string, urls: string[]): Category {
-  return { name, description, links: urls.map((url) => ({ url })) }
+  return {
+    name,
+    nameTh: name === 'Program' ? 'โปรแกรม' : name,
+    description,
+    descriptionTh: descriptionsTh[name] ?? description,
+    links: urls.map((url) => ({ url })),
+  }
 }
 
 export function getCategories(): Category[] {

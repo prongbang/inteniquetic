@@ -1,15 +1,23 @@
 <script setup lang="ts">
 import SearchInput from '@/components/ui/SearchInput.vue'
+import { useLocale } from '@/composables/useLocale'
 
 defineProps<{ filterNames: string[] }>()
 const query = defineModel<string>({ required: true })
 const activeFilter = defineModel<string>('activeFilter', { required: true })
+const { locale } = useLocale()
+
+function label(name: string): string {
+  if (name === 'all') return locale.value === 'th' ? 'ทั้งหมด' : 'All'
+  if (locale.value === 'th' && name === 'Program') return 'โปรแกรม'
+  return name
+}
 </script>
 
 <template>
   <div class="mt-6 grid gap-3 sm:grid-cols-3">
     <div class="sm:col-span-2">
-      <SearchInput v-model="query" placeholder="Search projects or categories" />
+      <SearchInput v-model="query" :placeholder="locale === 'th' ? 'ค้นหาโปรเจกต์หรือหมวดหมู่' : 'Search projects or categories'" />
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <button
@@ -24,7 +32,7 @@ const activeFilter = defineModel<string>('activeFilter', { required: true })
         ]"
         @click="activeFilter = name"
       >
-        {{ name === 'all' ? 'All' : name }}
+        {{ label(name) }}
       </button>
     </div>
   </div>

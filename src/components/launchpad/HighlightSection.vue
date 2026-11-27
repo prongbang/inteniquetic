@@ -3,11 +3,13 @@ import { ref } from 'vue'
 import { Check, Copy, ExternalLink, Shield } from '@lucide/vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
+import { useLocale } from '@/composables/useLocale'
 
 interface HighlightProject {
   title: string
   platform: string
   description: string
+  descriptionTh: string
   url: string
 }
 
@@ -17,17 +19,20 @@ const highlightProjects: HighlightProject[] = [
     platform: 'Flutter',
     description:
       'Flutter plugin for protecting sensitive app screens from screenshots and screen recording.',
+    descriptionTh: 'ปลั๊กอิน Flutter สำหรับปกป้องหน้าจอที่มีข้อมูลอ่อนไหวจากการจับภาพและบันทึกหน้าจอ',
     url: 'https://github.com/prongbang/screen_protector',
   },
   {
     title: 'ScreenProtectorKit',
     platform: 'Swift',
     description: 'Native iOS kit for adding screen protection behavior to privacy-sensitive screens.',
+    descriptionTh: 'ชุดเครื่องมือ iOS แบบเนทีฟสำหรับเพิ่มการป้องกันหน้าจอในหน้าที่มีข้อมูลส่วนตัว',
     url: 'https://github.com/prongbang/ScreenProtectorKit',
   },
 ]
 
 const copiedUrl = ref<string | null>(null)
+const { locale } = useLocale()
 
 function open(url: string) {
   window.open(url, '_blank')
@@ -61,16 +66,16 @@ async function copy(url: string) {
       <header class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-700 dark:text-cyan-300">
-            Highlight
+            {{ locale === 'th' ? 'ผลงานเด่น' : 'Highlight' }}
           </p>
           <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-            Featured Libraries
+            {{ locale === 'th' ? 'ไลบรารีแนะนำ' : 'Featured Libraries' }}
           </h2>
           <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-            A curated set of standout Flutter and iOS libraries across security, privacy, and mobile UX.
+            {{ locale === 'th' ? 'คัดสรรไลบรารี Flutter และ iOS ที่โดดเด่นด้านความปลอดภัย ความเป็นส่วนตัว และประสบการณ์ใช้งานบนมือถือ' : 'A curated set of standout Flutter and iOS libraries across security, privacy, and mobile UX.' }}
           </p>
         </div>
-        <Badge :label="`${highlightProjects.length} projects`" />
+        <Badge :label="locale === 'th' ? `${highlightProjects.length} โปรเจกต์` : `${highlightProjects.length} projects`" />
       </header>
 
       <div class="grid gap-4 md:grid-cols-2">
@@ -96,7 +101,7 @@ async function copy(url: string) {
                 {{ project.title }}
               </h3>
               <p class="mt-2 min-h-12 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                {{ project.description }}
+                {{ locale === 'th' ? project.descriptionTh : project.description }}
               </p>
             </div>
 
@@ -107,9 +112,9 @@ async function copy(url: string) {
             </p>
 
             <div class="flex flex-wrap items-center gap-2">
-              <Button label="Open" variant="primary" :icon="ExternalLink" @click="open(project.url)" />
+              <Button :label="locale === 'th' ? 'เปิด' : 'Open'" variant="primary" :icon="ExternalLink" @click="open(project.url)" />
               <Button
-                :label="copiedUrl === project.url ? 'Copied' : 'Copy'"
+                :label="copiedUrl === project.url ? (locale === 'th' ? 'คัดลอกแล้ว' : 'Copied') : (locale === 'th' ? 'คัดลอก' : 'Copy')"
                 variant="secondary"
                 :icon="copiedUrl === project.url ? Check : Copy"
                 @click="copy(project.url)"

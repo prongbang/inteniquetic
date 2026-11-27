@@ -21,8 +21,9 @@ import {
   Zap,
 } from '@lucide/vue'
 import type { DriveType, RegionCode, StorageDealsReport, StorageOffer, UseCase } from '@/types/storageDeals'
+import { useLocale } from '@/composables/useLocale'
+import { isValidStorageDealsReport } from '@/lib/storageDeals'
 
-type Lang = 'th' | 'en'
 type RegionFilter = 'ALL' | Exclude<RegionCode, 'GLOBAL'>
 type TypeFilter = 'ALL' | 'Hdd' | 'NvmeSsd'
 type UseCaseFilter = 'ALL' | UseCase
@@ -37,24 +38,24 @@ const FLAGS: Record<string, string> = {
   GLOBAL: '🌐',
 }
 
-function detectGeo(): { region: RegionFilter; lang: Lang } {
+function detectGeo(): RegionFilter {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''
     const navLang = (navigator.language || '').toLowerCase()
-    if (tz.includes('Bangkok') || navLang.startsWith('th')) return { region: 'TH', lang: 'th' }
-    if (tz.includes('Tokyo') || navLang.startsWith('ja')) return { region: 'JP', lang: 'en' }
-    if (tz.includes('London') || navLang === 'en-gb') return { region: 'UK', lang: 'en' }
-    if (tz.includes('Berlin') || tz.includes('Vienna') || navLang.startsWith('de')) return { region: 'DE', lang: 'en' }
-    if (tz.startsWith('America/')) return { region: 'US', lang: 'en' }
+    if (tz.includes('Bangkok') || navLang.startsWith('th')) return 'TH'
+    if (tz.includes('Tokyo') || navLang.startsWith('ja')) return 'JP'
+    if (tz.includes('London') || navLang === 'en-gb') return 'UK'
+    if (tz.includes('Berlin') || tz.includes('Vienna') || navLang.startsWith('de')) return 'DE'
+    if (tz.startsWith('America/')) return 'US'
   } catch {
     // ignore
   }
-  return { region: 'ALL', lang: 'en' }
+  return 'ALL'
 }
 
-const detected = detectGeo()
-const lang = ref<Lang>(detected.lang)
-const activeRegion = ref<RegionFilter>(detected.region)
+const detectedRegion = detectGeo()
+const { locale } = useLocale()
+const activeRegion = ref<RegionFilter>(detectedRegion)
 const activeType = ref<TypeFilter>('ALL')
 const activeUseCase = ref<UseCaseFilter>('ALL')
 const cmrOnly = ref(false)
@@ -63,24 +64,26 @@ const sortBy = ref<SortBy>('per_tb')
 
 const report = ref<StorageDealsReport | null>(null)
 const loading = ref(true)
-const error = ref<string | null>(null)
+const error = ref(false)
 
 onMounted(async () => {
   try {
     const res = await fetch('/data/hdd-deals.json', { cache: 'no-store' })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    report.value = (await res.json()) as StorageDealsReport
-  } catch (err) {
-    error.value = err instanceof Error ? err.message : 'Failed to load storage deals'
+    const payload: unknown = await res.json()
+    if (!isValidStorageDealsReport(payload)) throw new Error('Invalid storage deals report')
+    report.value = payload
+  } catch {
+    error.value = true
   } finally {
     loading.value = false
   }
 })
 
 const t = computed(() =>
-  lang.value === 'th'
+  locale.value === 'th'
     ? {
-        eyebrow: 'อัปเดตราคาทุกวัน · Worldwide Affiliate Tracker',
+        eyebrow: 'อัปเดตราคาทุกวัน · Worldwide Price Tracker',
         title: 'เปรียบเทียบราคา HDD & NVMe SSD ทั่วโลก',
         subtitle: 'เทียบราคาต่อ TB ($/TB) ข้ามร้านดังในไทย, สหรัฐฯ, อังกฤษ, เยอรมนี และญี่ปุ่น พร้อมป้าย CMR แท้สำหรับ NAS',
         top3Title: 'ดีลเด่นแนะนำวันนี้',
@@ -114,10 +117,21 @@ const t = computed(() =>
         noResults: 'ไม่พบสินค้าที่ตรงกับตัวกรอง',
         noResultsSub: 'ลองล้างคำค้นหา หรือกดเลือกดู "ทุกประเทศ"',
         disclosure:
-          'Affiliate Disclosure: ลิงก์ร้านค้าในส่วนนี้เป็นลิงก์ Affiliate หากคุณสั่งซื้อผ่านลิงก์ เราอาจได้รับค่าคอมมิชชันโดยคุณไม่ต้องจ่ายเพิ่มใดๆ',
+          'เราอาจได้รับค่าคอมมิชชันเมื่อคุณสั่งซื้อผ่านลิงก์ร้านค้า โดยคุณไม่ต้องจ่ายเพิ่ม',
+        language: 'ภาษา',
+        localDeals: 'แสดงดีลสำหรับประเทศ',
+        autoDetected: 'ตรวจจับอัตโนมัติ',
+        allWorldwide: 'ทุกประเทศทั่วโลก',
+        loading: 'กำลังโหลดดีลพื้นที่จัดเก็บ',
+        loadError: 'โหลดข้อมูลดีลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
+        clearSearch: 'ล้างคำค้นหา',
+        sortOffers: 'เรียงลำดับดีล',
+        directUsd: 'ราคา USD โดยตรง',
+        regions: { US: 'สหรัฐฯ', TH: 'ไทย', UK: 'สหราชอาณาจักร', DE: 'เยอรมนี', JP: 'ญี่ปุ่น' },
+        useCases: { Nas: 'NAS / RAID', Enterprise: 'องค์กร', ExternalBackup: 'External', Portable: 'พกพา', GamingWorkstation: 'เกม / Creator' },
       }
     : {
-        eyebrow: 'Updated Daily · Worldwide Affiliate Tracker',
+        eyebrow: 'Updated Daily · Worldwide Price Tracker',
         title: 'Worldwide HDD & NVMe SSD Deals',
         subtitle: 'Compare live $/TB across US, Thailand, UK, Germany & Japan with verified CMR & DRAM specs.',
         top3Title: 'Today’s Spotlight Deals',
@@ -151,7 +165,18 @@ const t = computed(() =>
         noResults: 'No matching drives found',
         noResultsSub: 'Try clearing a filter or switching Region to All.',
         disclosure:
-          'Affiliate Disclosure: As an Amazon Associate and affiliate partner, we may earn a commission from qualifying purchases at no extra cost to you.',
+          'We may earn a commission when you purchase through store links, at no extra cost to you.',
+        language: 'Language',
+        localDeals: 'Showing local deals for',
+        autoDetected: 'detected automatically',
+        allWorldwide: 'All Regions Worldwide',
+        loading: 'Loading storage deals',
+        loadError: 'Could not load storage deals. Please try again.',
+        clearSearch: 'Clear search',
+        sortOffers: 'Sort offers',
+        directUsd: 'Direct USD',
+        regions: { US: 'US', TH: 'Thailand', UK: 'UK', DE: 'Germany', JP: 'Japan' },
+        useCases: { Nas: 'NAS / RAID', Enterprise: 'Enterprise', ExternalBackup: 'External', Portable: 'Portable', GamingWorkstation: 'Gaming / Creator' },
       },
 )
 
@@ -232,7 +257,7 @@ const top3Picks = computed(() => {
 const updatedLabel = computed(() => {
   if (!report.value) return ''
   try {
-    return new Date(report.value.generated_at).toLocaleDateString(lang.value === 'th' ? 'th-TH' : 'en-US', {
+    return new Date(report.value.generated_at).toLocaleDateString(locale.value === 'th' ? 'th-TH' : 'en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -252,24 +277,23 @@ function fmtLocal(currency: string, val: number): string {
 }
 
 function toggleGeoQuick() {
-  activeRegion.value = activeRegion.value === 'ALL' ? detected.region : 'ALL'
+  activeRegion.value = activeRegion.value === 'ALL' ? detectedRegion : 'ALL'
 }
 
-const regionOptions: { value: RegionFilter; label: string }[] = [
-  { value: 'US', label: '🇺🇸 US' },
-  { value: 'TH', label: '🇹🇭 Thailand' },
-  { value: 'UK', label: '🇬🇧 UK' },
-  { value: 'DE', label: '🇩🇪 Germany' },
-  { value: 'JP', label: '🇯🇵 Japan' },
-]
+const regionOptions = computed(() =>
+  (['US', 'TH', 'UK', 'DE', 'JP'] as const).map((value) => ({
+    value,
+    label: `${FLAGS[value]} ${t.value.regions[value]}`,
+  })),
+)
 
-const useCaseOptions: { value: UseCaseFilter; label: string; icon: typeof Server }[] = [
-  { value: 'Nas', label: 'NAS / RAID', icon: Server },
-  { value: 'Enterprise', label: 'Enterprise', icon: Building2 },
-  { value: 'ExternalBackup', label: 'External', icon: HardDrive },
-  { value: 'Portable', label: 'Portable', icon: Laptop },
-  { value: 'GamingWorkstation', label: 'Gaming / Creator', icon: Gamepad2 },
-]
+const useCaseOptions = computed<{ value: UseCaseFilter; label: string; icon: typeof Server }[]>(() => [
+  { value: 'Nas', label: t.value.useCases.Nas, icon: Server },
+  { value: 'Enterprise', label: t.value.useCases.Enterprise, icon: Building2 },
+  { value: 'ExternalBackup', label: t.value.useCases.ExternalBackup, icon: HardDrive },
+  { value: 'Portable', label: t.value.useCases.Portable, icon: Laptop },
+  { value: 'GamingWorkstation', label: t.value.useCases.GamingWorkstation, icon: Gamepad2 },
+])
 
 function isNvme(dt: DriveType): boolean {
   return dt === 'NvmeSsd'
@@ -293,39 +317,6 @@ function isNvme(dt: DriveType): boolean {
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
-        <div
-          role="group"
-          aria-label="Language"
-          class="inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-        >
-          <button
-            type="button"
-            class="cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition"
-            :aria-pressed="lang === 'th'"
-            :class="
-              lang === 'th'
-                ? 'bg-cyan-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
-            "
-            @click="lang = 'th'"
-          >
-            🇹🇭 ไทย
-          </button>
-          <button
-            type="button"
-            class="cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition"
-            :aria-pressed="lang === 'en'"
-            :class="
-              lang === 'en'
-                ? 'bg-cyan-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
-            "
-            @click="lang = 'en'"
-          >
-            🌐 EN
-          </button>
-        </div>
-
         <div v-if="report" class="text-right text-xs tabular-nums text-slate-500 dark:text-slate-400">
           <div>
             {{ t.updated }}: <strong class="text-slate-700 dark:text-slate-200">{{ updatedLabel }}</strong>
@@ -342,35 +333,27 @@ function isNvme(dt: DriveType): boolean {
       <div class="flex items-center gap-2">
         <Globe :size="15" class="shrink-0 text-cyan-600 dark:text-cyan-400" />
         <span v-if="activeRegion !== 'ALL'">
-          <template v-if="lang === 'th'">
-            แสดงดีลสำหรับประเทศ <strong>{{ FLAGS[activeRegion] }} {{ activeRegion }}</strong> ก่อน (ตรวจจับอัตโนมัติ)
-          </template>
-          <template v-else>
-            Showing local deals for <strong>{{ FLAGS[activeRegion] }} {{ activeRegion }}</strong> first
-          </template>
+          {{ t.localDeals }} <strong>{{ FLAGS[activeRegion] }} {{ t.regions[activeRegion] }}</strong> {{ t.autoDetected }}
         </span>
         <span v-else>
-          <template v-if="lang === 'th'">
-            กำลังเปรียบเทียบราคา <strong>ทุกประเทศทั่วโลก</strong> (US, TH, UK, DE, JP)
-          </template>
-          <template v-else>
-            Comparing prices across <strong>All Regions Worldwide</strong> (US, TH, UK, DE, JP)
-          </template>
+          <template v-if="locale === 'th'">กำลังเปรียบเทียบราคา </template>
+          <template v-else>Comparing prices across </template>
+          <strong>{{ t.allWorldwide }}</strong> (US, TH, UK, DE, JP)
         </span>
       </div>
 
       <button
-        v-if="activeRegion !== 'ALL' || detected.region !== 'ALL'"
+      v-if="activeRegion !== 'ALL' || detectedRegion !== 'ALL'"
         type="button"
         class="cursor-pointer rounded-full border border-cyan-300 bg-white px-3 py-1 text-xs font-semibold text-cyan-700 transition hover:bg-cyan-50 dark:border-cyan-800 dark:bg-slate-900 dark:text-cyan-300 dark:hover:bg-cyan-950"
         @click="toggleGeoQuick"
       >
-        {{ activeRegion === 'ALL' ? `${t.backLocalBtn} (${detected.region})` : t.showAllBtn }}
+        {{ activeRegion === 'ALL' ? `${t.backLocalBtn} (${detectedRegion})` : t.showAllBtn }}
       </button>
     </div>
 
     <!-- Loading Skeleton -->
-    <div v-if="loading" class="flex flex-col gap-4" aria-busy="true" aria-label="Loading storage deals">
+    <div v-if="loading" class="flex flex-col gap-4" aria-busy="true" :aria-label="t.loading">
       <div class="grid gap-4 md:grid-cols-3">
         <div
           v-for="i in 3"
@@ -390,8 +373,9 @@ function isNvme(dt: DriveType): boolean {
     <div
       v-else-if="error"
       class="rounded-3xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
+      role="alert"
     >
-      {{ error }}
+      {{ t.loadError }}
     </div>
 
     <template v-else>
@@ -494,7 +478,7 @@ function isNvme(dt: DriveType): boolean {
             <button
               v-if="search"
               type="button"
-              aria-label="Clear search"
+              :aria-label="t.clearSearch"
               class="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-md p-1 text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
               @click="search = ''"
             >
@@ -517,7 +501,7 @@ function isNvme(dt: DriveType): boolean {
 
           <select
             v-model="sortBy"
-            aria-label="Sort offers"
+            :aria-label="t.sortOffers"
             class="cursor-pointer rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs font-semibold text-slate-700 outline-none transition focus:border-cyan-500 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
           >
             <option value="per_tb">{{ t.sortPerTb }}</option>
@@ -800,7 +784,7 @@ function isNvme(dt: DriveType): boolean {
             </div>
 
             <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-              {{ lang === 'th' && offer.highlight_th ? offer.highlight_th : offer.highlight }}
+              {{ locale === 'th' && offer.highlight_th ? offer.highlight_th : offer.highlight }}
             </p>
           </div>
 
@@ -816,7 +800,7 @@ function isNvme(dt: DriveType): boolean {
               </span>
             </div>
             <div class="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
-              {{ offer.currency !== 'USD' ? `≈ $${offer.price_usd.toFixed(0)} USD` : 'Direct USD' }}
+              {{ offer.currency !== 'USD' ? `≈ $${offer.price_usd.toFixed(0)} USD` : t.directUsd }}
               <template v-if="offer.avg_30d_usd"> · {{ t.avg30d }} ${{ offer.avg_30d_usd.toFixed(0) }}</template>
             </div>
           </div>
@@ -839,7 +823,7 @@ function isNvme(dt: DriveType): boolean {
         </article>
       </div>
 
-      <!-- Affiliate Disclosure -->
+      <!-- Store link disclosure -->
       <p class="text-center text-xs text-slate-500 dark:text-slate-400">
         {{ t.disclosure }}
       </p>

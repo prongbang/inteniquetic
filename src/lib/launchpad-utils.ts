@@ -40,7 +40,7 @@ export function dedupeLinks(links: ProjectLink[]): ProjectLink[] {
   })
 }
 
-export function filterLinks(category: string, links: ProjectLink[], query: string): ProjectLink[] {
+export function filterLinks(category: string, links: ProjectLink[], query: string, categoryAliases: string[] = []): ProjectLink[] {
   const deduped = dedupeLinks(links)
   const q = query.trim().toLowerCase()
   if (!q) return deduped
@@ -50,7 +50,7 @@ export function filterLinks(category: string, links: ProjectLink[], query: strin
     return (
       title.includes(q) ||
       link.url.toLowerCase().includes(q) ||
-      category.toLowerCase().includes(q)
+      [category, ...categoryAliases].some((label) => label.toLowerCase().includes(q))
     )
   })
 }

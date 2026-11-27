@@ -15,7 +15,7 @@ export interface StorageOffer {
   warranty_years: number
   use_case: UseCase
   highlight: string
-  highlight_th: string
+  highlight_th?: string | null
   provider: string
   store_name: string
   region: RegionCode
