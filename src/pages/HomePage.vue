@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { HardDrive, Lock, ShieldCheck, Sparkles, Zap } from '@lucide/vue'
+import { ArrowDownRight, HardDrive, Lock, ShieldCheck, Sparkles, Zap } from '@lucide/vue'
 import ProductSection from '@/components/launchpad/ProductSection.vue'
 import HddTopDealsSection from '@/components/deals/HddTopDealsSection.vue'
 import { useLocale } from '@/composables/useLocale'
@@ -11,89 +11,108 @@ const copy = computed(() =>
   locale.value === 'th'
     ? {
         eyebrow: 'ซอฟต์แวร์จาก INTENIQUETIC',
-        title: 'ซอฟต์แวร์ใช้งานจริง ที่ใส่ใจความเป็นส่วนตัว',
-        intro: 'ตั้งแต่เพิ่มความคมชัดสื่อด้วย AI ไปจนถึงเครื่องมือ PDF และไฟล์บนอุปกรณ์ของคุณ ใช้งานได้รวดเร็วและข้อมูลยังเป็นของคุณ',
-        exploreProducts: 'ดูผลิตภัณฑ์',
+        title: 'เครื่องมือที่ดี เริ่มจากความสบายใจ',
+        intro: 'ปรับภาพและวิดีโอด้วย AI จัดการ PDF และไฟล์บนอุปกรณ์ของคุณ เลือกใช้เครื่องมือได้ตรงงาน โดยไม่ต้องยกข้อมูลไปไว้ที่อื่น',
+        exploreProducts: 'เลือกดูผลิตภัณฑ์',
         storageDeals: 'ดีล HDD และ SSD',
-        noAccount: 'ไม่ต้องมีบัญชี',
+        privacyNote: 'ไฟล์ของคุณยังเป็นของคุณ',
+        visualLabel: 'ปรับภาพและวิดีโอ',
+        visualDetail: 'คมชัดขึ้นอย่างเป็นธรรมชาติ',
         features: [
-          { icon: Sparkles, title: 'ปรับภาพด้วย AI', description: 'ขยายภาพและวิดีโอ 2x, 3x หรือ 4x ด้วยโมเดลที่เน้นรายละเอียดเป็นธรรมชาติ' },
-          { icon: Zap, title: 'รวดเร็วเป็นค่าเริ่มต้น', description: 'ทำงานในเบราว์เซอร์ ไม่ต้องติดตั้ง และไม่ต้องรอเรนเดอร์นานสำหรับไฟล์ทั่วไป' },
-          { icon: Lock, title: 'ใส่ใจความเป็นส่วนตัว', description: 'ไม่ต้องมีบัญชี ไฟล์ของคุณใช้ประมวลผลงานเท่านั้นและไม่นำไปฝึกโมเดล' },
+          { icon: Sparkles, title: 'ภาพคมชัดขึ้น', description: 'ขยายภาพและวิดีโอ 2x, 3x หรือ 4x โดยยังคงรายละเอียดให้ดูเป็นธรรมชาติ' },
+          { icon: Zap, title: 'เริ่มใช้ได้ทันที', description: 'เปิดเครื่องมือแล้วทำงานต่อได้เลย ไม่ต้องติดตั้งหรือรอคิวสำหรับไฟล์ทั่วไป' },
+          { icon: Lock, title: 'ข้อมูลอยู่กับคุณ', description: 'ไม่ต้องมีบัญชี ไฟล์ใช้ประมวลผลงานและไม่นำไปฝึกโมเดล' },
         ],
       }
     : {
-        eyebrow: 'Products by INTENIQUETIC',
-        title: 'Practical software, built with privacy in mind',
-        intro: 'From AI-powered media upscaling to on-device PDF and file tools — fast software that keeps your data yours.',
+        eyebrow: 'SOFTWARE BY INTENIQUETIC',
+        title: 'Good tools should feel reassuring.',
+        intro: 'Upscale media with AI, manage PDFs, and work with files on your device. Find the right tool for the job without sending your data elsewhere.',
         exploreProducts: 'Explore products',
-        storageDeals: 'HDD & SSD Deals',
-        noAccount: 'No account required',
+        storageDeals: 'HDD & SSD deals',
+        privacyNote: 'Your files stay yours',
+        visualLabel: 'MEDIA UPSCALING',
+        visualDetail: 'More detail. Still natural.',
         features: [
-          { icon: Sparkles, title: 'AI enhancement', description: 'Upscale images and video 2x, 3x, or 4x with a model tuned for clean, natural detail.' },
-          { icon: Zap, title: 'Fast by default', description: 'Runs in the browser with no install and no long render queue for everyday sizes.' },
-          { icon: Lock, title: 'Privacy-first', description: 'No account required. Your files are processed for the job at hand, not stored for training.' },
+          { icon: Sparkles, title: 'Natural enhancement', description: 'Upscale images and video 2x, 3x, or 4x while keeping detail clean and believable.' },
+          { icon: Zap, title: 'Ready when you are', description: 'Open a tool and get to work. No install or long queue for everyday files.' },
+          { icon: Lock, title: 'Your files stay yours', description: 'No account required. Files are processed for the task and never used to train models.' },
         ],
       },
 )
 </script>
 
 <template>
-  <main class="hide-scrollbar mx-auto flex w-full max-w-6xl flex-col gap-10 overflow-y-auto px-4 py-8 sm:px-6 lg:px-8">
-    <header
-      class="animate-in fade-in slide-in-from-bottom-3 relative overflow-hidden rounded-[2rem] border border-white/20 bg-gradient-to-br from-slate-950 via-blue-950 to-cyan-900 p-8 text-white shadow-[0_24px_64px_-28px_rgba(2,6,23,0.85)] duration-500 sm:p-12"
-    >
-      <div class="pointer-events-none absolute inset-0 opacity-20">
-        <div class="absolute -top-16 left-1/3 h-40 w-40 rounded-full bg-cyan-300 blur-3xl"></div>
-        <div class="absolute -bottom-20 right-0 h-48 w-48 rounded-full bg-blue-400 blur-3xl"></div>
-      </div>
-      <div class="relative mx-auto flex max-w-2xl flex-col items-center text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200/80">{{ copy.eyebrow }}</p>
-        <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+  <main class="mx-auto flex w-full max-w-6xl flex-col gap-16 overflow-y-auto px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
+    <header class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold tracking-[0.2em] text-orange-700 dark:text-orange-300">{{ copy.eyebrow }}</p>
+        <h1 class="mt-5 max-w-xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-slate-950 dark:text-white sm:text-5xl lg:text-[3.6rem]">
           {{ copy.title }}
         </h1>
-        <p class="mt-3 max-w-xl text-sm text-slate-100/90 sm:text-base">
+        <p class="mt-6 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg sm:leading-8">
           {{ copy.intro }}
         </p>
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href="#products"
-            class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-100"
+            class="inline-flex min-h-12 items-center gap-2 rounded-lg bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:bg-white dark:text-slate-950 dark:hover:bg-orange-100 dark:focus-visible:ring-offset-slate-950"
           >
             {{ copy.exploreProducts }}
+            <ArrowDownRight :size="17" />
           </a>
           <a
             href="/hdd"
-            class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20"
+            class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 dark:text-slate-300 dark:hover:text-orange-300"
           >
-            <HardDrive :size="16" />
+            <HardDrive :size="17" />
             {{ copy.storageDeals }}
           </a>
         </div>
-        <p class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-slate-200/80">
-          <span class="inline-flex items-center gap-1.5"><ShieldCheck :size="14" /> {{ copy.noAccount }}</span>
+        <p class="mt-7 inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+          <ShieldCheck :size="16" class="text-orange-700 dark:text-orange-300" />
+          {{ copy.privacyNote }}
         </p>
+      </div>
+
+      <div class="relative mx-auto flex aspect-[1.1/1] w-full max-w-md items-center justify-center overflow-hidden rounded-2xl bg-[#e86b35] p-8 text-white sm:p-10">
+        <div aria-hidden="true" class="absolute inset-0 opacity-20" style="background-image: linear-gradient(135deg, transparent 49.7%, rgba(255,255,255,.55) 50%, transparent 50.3%); background-size: 28px 28px"></div>
+        <div class="relative flex h-full w-full flex-col justify-between border border-white/35 p-5 sm:p-7">
+          <div class="flex items-start justify-between gap-3">
+            <p class="max-w-40 text-[11px] font-bold tracking-[0.16em]">{{ copy.visualLabel }}</p>
+            <span class="h-2 w-2 rounded-full bg-white"></span>
+          </div>
+          <div>
+            <p class="text-[clamp(5rem,12vw,8.5rem)] font-semibold leading-[0.82] tracking-[-0.09em]">4<span class="text-[0.42em] tracking-[-0.04em]">×</span></p>
+            <p class="mt-5 max-w-40 text-sm font-medium leading-5 text-white/85">{{ copy.visualDetail }}</p>
+          </div>
+          <div aria-hidden="true" class="flex items-end gap-1.5">
+            <span class="h-3 w-8 bg-white/40"></span>
+            <span class="h-5 w-8 bg-white/55"></span>
+            <span class="h-8 w-8 bg-white/70"></span>
+            <span class="h-11 w-8 bg-white"></span>
+            <span class="ml-2 h-px flex-1 bg-white/55"></span>
+          </div>
+        </div>
+        <span aria-hidden="true" class="absolute -bottom-8 -right-8 h-28 w-28 rounded-full border-[18px] border-white/15"></span>
       </div>
     </header>
 
-    <section class="animate-in fade-in slide-in-from-bottom-3 grid gap-4 duration-500 sm:grid-cols-3">
-      <div
-        v-for="feature in copy.features"
-        :key="feature.title"
-        class="rounded-3xl border border-slate-200/80 bg-white/85 p-5 shadow-[0_12px_40px_-20px_rgba(15,23,42,0.35)] backdrop-blur transition hover:-translate-y-0.5 hover:shadow-[0_18px_46px_-30px_rgba(15,23,42,0.55)] dark:border-slate-800/80 dark:bg-slate-900/75"
-      >
-        <div
-          class="grid h-10 w-10 place-items-center rounded-xl border border-cyan-200 bg-cyan-50 text-cyan-700 dark:border-cyan-900/80 dark:bg-cyan-950/70 dark:text-cyan-300"
-        >
-          <component :is="feature.icon" :size="20" />
+    <section class="grid gap-8 border-y border-slate-200 py-8 dark:border-slate-800 sm:grid-cols-3 sm:gap-7 sm:py-9" :aria-label="locale === 'th' ? 'จุดเด่น' : 'What to expect'">
+      <article v-for="(feature, index) in copy.features" :key="feature.title" class="flex gap-4 sm:block">
+        <div class="shrink-0 text-orange-700 dark:text-orange-300 sm:mb-5">
+          <component :is="feature.icon" :size="21" :stroke-width="1.7" />
         </div>
-        <h3 class="mt-4 text-base font-bold text-slate-900 dark:text-slate-100">{{ feature.title }}</h3>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ feature.description }}</p>
-      </div>
+        <div>
+          <p class="mb-2 text-[11px] font-semibold tabular-nums tracking-[0.15em] text-slate-400 dark:text-slate-500">0{{ index + 1 }}</p>
+          <h2 class="text-base font-semibold tracking-tight text-slate-900 dark:text-white">{{ feature.title }}</h2>
+          <p class="mt-2 max-w-sm text-sm leading-6 text-slate-600 dark:text-slate-400">{{ feature.description }}</p>
+        </div>
+      </article>
     </section>
 
     <HddTopDealsSection />
 
-    <ProductSection id="products" class="scroll-mt-20" />
+    <ProductSection id="products" class="scroll-mt-24" />
   </main>
 </template>
