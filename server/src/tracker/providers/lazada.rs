@@ -5,8 +5,18 @@ use async_trait::async_trait;
 use chrono::Utc;
 use hmac::{Hmac, Mac};
 use reqwest::Client;
+use serde::Deserialize;
 use sha2::Sha256;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
+use std::path::Path;
+
+#[derive(Debug, Deserialize)]
+struct SyncedLazadaOffer {
+    part_number: String,
+    price_thb: f64,
+    product_url: String,
+    affiliate_url: String,
+}
 
 type HmacSha256 = Hmac<Sha256>;
 
@@ -54,6 +64,42 @@ impl PriceProvider for LazadaAffiliateProvider {
     }
 
     async fn fetch_offers(&self, catalog: &[HddCatalogItem]) -> Result<Vec<RawOffer>> {
+        // Prefer locally synced Playwright offers when available (bypasses Open Platform API requirement).
+        let sync_paths = ["data/lazada_offers.json", "server/data/lazada_offers.json"];
+        if let Some(raw_json) = sync_paths
+            .iter()
+            .find(|p| Path::new(p).exists())
+            .and_then(|p| std::fs::read_to_string(p).ok())
+        {
+            if let Ok(synced) = serde_json::from_str::<Vec<SyncedLazadaOffer>>(&raw_json) {
+                let by_part: HashMap<String, SyncedLazadaOffer> = synced
+                    .into_iter()
+                    .map(|o| (o.part_number.clone(), o))
+                    .collect();
+
+                let mut offers = Vec::new();
+                for item in catalog {
+                    if let Some(entry) = by_part.get(&item.part_number) {
+                        offers.push(RawOffer {
+                            part_number: item.part_number.clone(),
+                            provider: "lazada-playwright-sync".to_string(),
+                            store_name: "Lazada TH".to_string(),
+                            region: Region::TH,
+                            currency: "THB".to_string(),
+                            price_local: entry.price_thb,
+                            list_price_local: None,
+                            promo_label: Some("Lazada Affiliate Deal".to_string()),
+                            in_stock: true,
+                            product_url: entry.product_url.clone(),
+                            prebuilt_affiliate_url: Some(entry.affiliate_url.clone()),
+                            fetched_at: Utc::now(),
+                        });
+                    }
+                }
+                return Ok(offers);
+            }
+        }
+
         let (base_url, currency) = self.base_url();
         let api_path = "/marketing/product/feed";
         let mut offers = Vec::new();
