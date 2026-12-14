@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Check, Copy, ExternalLink, FileText, Image, Shield, Smartphone } from '@lucide/vue'
+import { Check, Copy, ExternalLink, FileText, Image, Shield, Smartphone, Wrench } from '@lucide/vue'
 import type { Component } from 'vue'
 import Button from '@/components/ui/Button.vue'
 import { useLocale } from '@/composables/useLocale'
@@ -44,6 +44,20 @@ const products: Product[] = [
     iconTone: 'bg-sky-100 text-sky-700 ring-1 ring-sky-200/80 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-500/30',
     highlights: ['PDF / QR / Image / Zip', 'Works offline', 'No account'],
     highlightsTh: ['PDF / QR / รูปภาพ / Zip', 'ใช้งานออฟไลน์', 'ไม่ต้องมีบัญชี'],
+  },
+  {
+    name: 'Tools Pro X',
+    category: 'iOS & macOS App',
+    categoryTh: 'แอป iOS และ macOS',
+    summary:
+      'All-in-one offline utility app for iPhone, iPad, and Mac covering PDF, QR, image, Zip, Beauty Studio, and Webview Lab without an account.',
+    summaryTh:
+      'แอปเครื่องมือสารพัดประโยชน์แบบออฟไลน์สำหรับ iPhone, iPad และ Mac ครบทั้ง PDF, QR, รูปภาพ, Zip, Beauty Studio และ Webview Lab โดยไม่ต้องมีบัญชี',
+    url: 'https://apps.apple.com/us/app/tools-pro-x/id6814553056',
+    icon: Wrench,
+    iconTone: 'bg-amber-100 text-amber-700 ring-1 ring-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30',
+    highlights: ['PDF / QR / Image / Zip', 'iOS / iPadOS / macOS', 'Offline & private'],
+    highlightsTh: ['PDF / QR / รูปภาพ / Zip', 'iOS / iPadOS / macOS', 'ออฟไลน์และเป็นส่วนตัว'],
   },
   {
     name: 'PDF Pro X',
@@ -139,7 +153,7 @@ async function copyUrl(url: string) {
         </span>
       </header>
 
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <article
           v-for="product in localizedProducts"
           :key="product.url"
