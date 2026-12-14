@@ -293,16 +293,49 @@ const useCaseOptions = computed<{ value: UseCaseFilter; label: string; icon: typ
 function isNvme(dt: DriveType): boolean {
   return dt === 'NvmeSsd'
 }
+
+const filterPillBase =
+  'min-h-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5] focus-visible:ring-offset-1 dark:focus-visible:ring-indigo-400'
+
+function filterPillClass(active: boolean): string {
+  return `${filterPillBase} ${
+    active
+      ? 'border-[#4f46e5] bg-[#4f46e5] text-white shadow-xs shadow-indigo-600/20 dark:border-indigo-500 dark:bg-indigo-600 dark:text-white'
+      : 'border-slate-200 bg-slate-50/90 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/50 hover:text-indigo-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-indigo-500/60 dark:hover:bg-indigo-950/40 dark:hover:text-indigo-200'
+  }`
+}
+
+function spotlightStyle(key: string) {
+  if (key === 'disc') {
+    return {
+      card: 'border-emerald-300/90 bg-gradient-to-b from-emerald-50/50 via-white to-white hover:border-emerald-400 dark:border-emerald-600/50 dark:from-emerald-950/30 dark:via-[#0f1626] dark:to-[#0f1626] dark:hover:border-emerald-500',
+      badge: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-300',
+      perTb: 'border-emerald-200/90 bg-emerald-50/90 text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-950/60 dark:text-emerald-200',
+    }
+  }
+  if (key === 'pick') {
+    return {
+      card: 'border-indigo-300/90 bg-gradient-to-b from-indigo-50/55 via-white to-white hover:border-indigo-400 dark:border-indigo-600/50 dark:from-indigo-950/35 dark:via-[#0f1626] dark:to-[#0f1626] dark:hover:border-indigo-500',
+      badge: 'bg-indigo-100 text-indigo-900 dark:bg-indigo-500/20 dark:text-indigo-300',
+      perTb: 'border-indigo-200/90 bg-indigo-50/90 text-indigo-900 dark:border-indigo-700/60 dark:bg-indigo-950/60 dark:text-indigo-200',
+    }
+  }
+  return {
+    card: 'border-amber-300/90 bg-gradient-to-b from-amber-50/50 via-white to-white hover:border-amber-400 dark:border-amber-600/50 dark:from-amber-950/30 dark:via-[#0f1626] dark:to-[#0f1626] dark:hover:border-amber-500',
+    badge: 'bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300',
+    perTb: 'border-amber-200/90 bg-amber-50/90 text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/60 dark:text-amber-200',
+  }
+}
 </script>
 
 <template>
   <section class="flex flex-col gap-5">
     <!-- Auto Geo Banner -->
     <div
-      class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+      class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm text-slate-700 shadow-2xs dark:border-slate-800 dark:bg-[#0f1626] dark:text-slate-200"
     >
       <div class="flex items-center gap-2">
-        <Globe :size="15" class="shrink-0 text-orange-600 dark:text-orange-400" />
+        <Globe :size="15" class="shrink-0 text-[#4f46e5] dark:text-indigo-400" />
         <span v-if="activeRegion !== 'ALL'">
           {{ t.localDeals }} <strong>{{ FLAGS[activeRegion] }} {{ t.regions[activeRegion] }}</strong> {{ t.autoDetected }}
         </span>
@@ -321,7 +354,7 @@ function isNvme(dt: DriveType): boolean {
         <button
           v-if="activeRegion !== 'ALL' || detectedRegion !== 'ALL'"
           type="button"
-          class="min-h-11 cursor-pointer rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-orange-500 hover:text-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 dark:border-slate-700 dark:text-slate-200 dark:hover:text-orange-300"
+          class="min-h-11 cursor-pointer rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#4f46e5] hover:text-[#4f46e5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5] dark:border-slate-700 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
           @click="toggleGeoQuick"
         >
           {{ activeRegion === 'ALL' ? `${t.backLocalBtn} (${detectedRegion})` : t.showAllBtn }}
@@ -358,7 +391,7 @@ function isNvme(dt: DriveType): boolean {
     <template v-else>
       <!-- Filter Controls -->
       <div
-        class="flex flex-col gap-3.5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5"
+        class="flex flex-col gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#0f1626] sm:p-5"
       >
         <!-- Search + CMR + Sort (Primary Controls First) -->
         <div class="flex flex-wrap items-center gap-3">
@@ -369,7 +402,7 @@ function isNvme(dt: DriveType): boolean {
               type="search"
               :aria-label="t.searchPh"
               :placeholder="t.searchPh"
-              class="min-h-11 w-full rounded-lg border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-9 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-orange-600 focus:ring-2 focus:ring-orange-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-orange-500"
+              class="min-h-11 w-full rounded-lg border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-9 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-[#4f46e5] focus:ring-2 focus:ring-[#4f46e5]/20 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100 dark:focus:border-indigo-400"
             />
             <button
               v-if="search"
@@ -386,24 +419,24 @@ function isNvme(dt: DriveType): boolean {
             class="inline-flex min-h-11 cursor-pointer select-none items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition"
             :class="
               cmrOnly
-                ? 'border-emerald-500/80 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                : 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200'
+                ? 'border-[#059669] bg-emerald-50 text-emerald-900 dark:border-emerald-500/70 dark:bg-emerald-950/60 dark:text-emerald-200'
+                : 'border-slate-200 bg-slate-50/90 text-slate-700 hover:border-emerald-300 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200'
             "
           >
-            <input v-model="cmrOnly" type="checkbox" class="h-3.5 w-3.5 rounded accent-emerald-600" />
-            <ShieldCheck :size="15" class="text-emerald-600 dark:text-emerald-400" />
+            <input v-model="cmrOnly" type="checkbox" class="h-3.5 w-3.5 rounded accent-[#059669]" />
+            <ShieldCheck :size="15" class="text-[#059669] dark:text-emerald-400" />
             <span>{{ t.cmrOnly }}</span>
             <span class="group relative inline-flex items-center" @click.stop.prevent>
               <button
                 type="button"
                 aria-label="CMR vs SMR info"
-                class="inline-flex cursor-help items-center justify-center rounded-full text-slate-400 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-slate-400 dark:hover:text-slate-200"
+                class="inline-flex cursor-help items-center justify-center rounded-full text-slate-400 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:text-slate-400 dark:hover:text-slate-200"
               >
                 <Info :size="13" />
               </button>
               <span
                 role="tooltip"
-                class="pointer-events-none invisible absolute bottom-full right-0 z-30 mb-2 w-64 rounded-xl border border-slate-200 bg-slate-900 px-3 py-2 text-left text-xs font-normal leading-relaxed text-slate-100 opacity-0 shadow-lg transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 sm:left-0 sm:right-auto sm:w-72 dark:border-slate-700 dark:bg-slate-800"
+                class="pointer-events-none invisible absolute bottom-full right-0 z-30 mb-2 w-64 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-left text-xs font-normal leading-relaxed text-slate-100 opacity-0 shadow-lg transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 sm:left-0 sm:right-auto sm:w-72 dark:border-slate-600 dark:bg-slate-950"
               >
                 {{ t.cmrHint }}
               </span>
@@ -413,7 +446,7 @@ function isNvme(dt: DriveType): boolean {
           <select
             v-model="sortBy"
             :aria-label="t.sortOffers"
-            class="min-h-11 cursor-pointer rounded-lg border border-slate-300 bg-slate-50 px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-orange-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            class="min-h-11 cursor-pointer rounded-lg border border-slate-300 bg-slate-50 px-3 text-xs font-semibold text-slate-700 outline-none transition focus:border-[#4f46e5] focus:ring-2 focus:ring-[#4f46e5]/20 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:focus:border-indigo-400"
           >
             <option value="per_tb">{{ t.sortPerTb }}</option>
             <option value="discount">{{ t.sortDisc }}</option>
@@ -432,12 +465,7 @@ function isNvme(dt: DriveType): boolean {
           <button
             type="button"
             :aria-pressed="activeType === 'ALL'"
-            class="min-h-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-            :class="
-              activeType === 'ALL'
-                ? 'border-orange-600 bg-orange-600 text-white shadow-sm'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-orange-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-            "
+            :class="filterPillClass(activeType === 'ALL')"
             @click="activeType = 'ALL'"
           >
             {{ t.allStorage }}
@@ -445,12 +473,8 @@ function isNvme(dt: DriveType): boolean {
           <button
             type="button"
             :aria-pressed="activeType === 'Hdd'"
-            class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-            :class="
-              activeType === 'Hdd'
-                ? 'border-orange-600 bg-orange-600 text-white shadow-sm'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-orange-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-            "
+            class="inline-flex items-center gap-1.5"
+            :class="filterPillClass(activeType === 'Hdd')"
             @click="activeType = 'Hdd'"
           >
             <HardDrive :size="13" /> HDD (4TB–24TB)
@@ -458,12 +482,8 @@ function isNvme(dt: DriveType): boolean {
           <button
             type="button"
             :aria-pressed="activeType === 'NvmeSsd'"
-            class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-            :class="
-              activeType === 'NvmeSsd'
-                ? 'border-orange-600 bg-orange-600 text-white shadow-sm'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-orange-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-            "
+            class="inline-flex items-center gap-1.5"
+            :class="filterPillClass(activeType === 'NvmeSsd')"
             @click="activeType = 'NvmeSsd'"
           >
             <Zap :size="13" /> NVMe SSD (PCIe 4.0)
@@ -478,12 +498,7 @@ function isNvme(dt: DriveType): boolean {
           <button
             type="button"
             :aria-pressed="activeRegion === 'ALL'"
-            class="min-h-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-            :class="
-              activeRegion === 'ALL'
-                ? 'border-orange-600 bg-orange-600 text-white shadow-sm'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-orange-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-            "
+            :class="filterPillClass(activeRegion === 'ALL')"
             @click="activeRegion = 'ALL'"
           >
             🌐 {{ t.allRegions }}
@@ -493,12 +508,7 @@ function isNvme(dt: DriveType): boolean {
             :key="reg.value"
             type="button"
             :aria-pressed="activeRegion === reg.value"
-            class="min-h-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-            :class="
-              activeRegion === reg.value
-                ? 'border-orange-600 bg-orange-600 text-white shadow-sm'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-orange-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-            "
+            :class="filterPillClass(activeRegion === reg.value)"
             @click="activeRegion = reg.value"
           >
             {{ reg.label }}
@@ -513,12 +523,7 @@ function isNvme(dt: DriveType): boolean {
           <button
             type="button"
             :aria-pressed="activeUseCase === 'ALL'"
-            class="min-h-11 cursor-pointer rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-            :class="
-              activeUseCase === 'ALL'
-                ? 'border-orange-600 bg-orange-600 text-white shadow-sm'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-orange-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-            "
+            :class="filterPillClass(activeUseCase === 'ALL')"
             @click="activeUseCase = 'ALL'"
           >
             {{ t.allUseCase }}
@@ -528,12 +533,8 @@ function isNvme(dt: DriveType): boolean {
             :key="uc.value"
             type="button"
             :aria-pressed="activeUseCase === uc.value"
-            class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-            :class="
-              activeUseCase === uc.value
-                ? 'border-orange-600 bg-orange-600 text-white shadow-sm'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-orange-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-            "
+            class="inline-flex items-center gap-1.5"
+            :class="filterPillClass(activeUseCase === uc.value)"
             @click="activeUseCase = uc.value"
           >
             <component :is="uc.icon" :size="12" />
@@ -552,7 +553,7 @@ function isNvme(dt: DriveType): boolean {
           </span>
           <span v-if="filteredOffers[0]">
             {{ t.bestVal }}:
-            <strong class="tabular-nums text-orange-700 dark:text-orange-400">
+            <strong class="tabular-nums text-[#4f46e5] dark:text-indigo-400">
               ${{ filteredOffers[0].price_per_tb_usd.toFixed(2) }}/TB
             </strong>
             ({{ filteredOffers[0].brand }} {{ filteredOffers[0].model }})
@@ -562,7 +563,7 @@ function isNvme(dt: DriveType): boolean {
         <button
           v-if="hasActiveFilters"
           type="button"
-          class="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 transition hover:border-orange-400 hover:text-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-orange-300"
+          class="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 transition hover:border-[#4f46e5] hover:text-[#4f46e5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5] dark:border-slate-700 dark:bg-[#0f1626] dark:text-slate-300 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
           @click="resetAllFilters"
         >
           <RotateCcw :size="12" />
@@ -573,7 +574,7 @@ function isNvme(dt: DriveType): boolean {
       <!-- Top 3 Spotlight Cards -->
       <div v-if="top3Picks.length" class="flex flex-col gap-3">
         <h2 class="flex items-center gap-2 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-          <Sparkles :size="16" class="text-orange-600 dark:text-orange-400" />
+          <Sparkles :size="16" class="text-[#4f46e5] dark:text-indigo-400" />
           {{ t.top3Title }}
         </h2>
         <div class="grid gap-4 md:grid-cols-3">
@@ -581,12 +582,8 @@ function isNvme(dt: DriveType): boolean {
             v-for="pick in top3Picks"
             :key="pick.key"
             :class="[
-              'group flex min-w-0 flex-col justify-between gap-4 rounded-2xl border bg-white p-5 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md dark:bg-slate-900',
-              pick.key === 'disc'
-                ? 'border-emerald-200/90 hover:border-emerald-400 dark:border-emerald-800/60 dark:hover:border-emerald-600'
-                : pick.key === 'pick'
-                  ? 'border-sky-200/90 hover:border-sky-400 dark:border-sky-800/60 dark:hover:border-sky-600'
-                  : 'border-orange-300/90 hover:border-orange-400 dark:border-orange-700/70 dark:hover:border-orange-500',
+              'group flex min-w-0 flex-col justify-between gap-4 rounded-2xl border p-5 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md',
+              spotlightStyle(pick.key).card,
             ]"
           >
             <div>
@@ -594,11 +591,7 @@ function isNvme(dt: DriveType): boolean {
                 <span
                   :class="[
                     'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold',
-                    pick.key === 'disc'
-                      ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                      : pick.key === 'pick'
-                        ? 'bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300'
-                        : 'bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300',
+                    spotlightStyle(pick.key).badge,
                   ]"
                 >
                   <component :is="pick.icon" :size="12" />
@@ -607,20 +600,20 @@ function isNvme(dt: DriveType): boolean {
 
                 <span
                   v-if="pick.offer.discount_pct"
-                  class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-white shadow-2xs dark:bg-emerald-500 dark:text-slate-950"
+                  class="rounded-full bg-[#059669] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-white shadow-2xs dark:bg-emerald-500 dark:text-slate-950"
                 >
                   -{{ pick.offer.discount_pct.toFixed(0) }}%
                 </span>
               </div>
 
-              <h3 class="mt-3.5 min-h-12 text-base font-semibold leading-6 text-slate-900 transition-colors group-hover:text-orange-800 dark:text-slate-100 dark:group-hover:text-orange-300">
+              <h3 class="mt-3.5 min-h-12 text-base font-semibold leading-6 text-slate-900 transition-colors group-hover:text-[#4f46e5] dark:text-slate-100 dark:group-hover:text-indigo-300">
                 {{ pick.offer.brand }} {{ pick.offer.model }}
               </h3>
               <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                {{ FLAGS[pick.offer.region] }} {{ pick.offer.store_name }} · <strong class="text-slate-700 dark:text-slate-200">{{ pick.offer.capacity_tb }}TB</strong>
+                {{ FLAGS[pick.offer.region] }} {{ pick.offer.store_name }} · <strong class="tabular-nums text-slate-700 dark:text-slate-200">{{ pick.offer.capacity_tb }}TB</strong>
               </p>
 
-              <div class="mt-4 flex items-baseline justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <div class="mt-4 flex items-baseline justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800/80">
                 <div>
                   <span class="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">
                     {{ fmtLocal(pick.offer.currency, pick.offer.price_local) }}
@@ -632,7 +625,12 @@ function isNvme(dt: DriveType): boolean {
                     {{ fmtLocal(pick.offer.currency, pick.offer.list_price_local) }}
                   </span>
                 </div>
-                <span class="rounded-lg bg-orange-50 px-2.5 py-1 text-xs font-bold tabular-nums text-orange-800 dark:bg-orange-950/60 dark:text-orange-300">
+                <span
+                  :class="[
+                    'rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums',
+                    spotlightStyle(pick.key).perTb,
+                  ]"
+                >
                   ${{ pick.offer.price_per_tb_usd.toFixed(2) }}/TB
                 </span>
               </div>
@@ -642,7 +640,7 @@ function isNvme(dt: DriveType): boolean {
               :href="pick.offer.affiliate_url"
               target="_blank"
               rel="nofollow sponsored noopener"
-              class="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-4 text-sm font-semibold text-white shadow-xs shadow-orange-700/15 transition-all hover:bg-orange-600 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:bg-orange-600 dark:hover:bg-orange-500 dark:focus-visible:ring-offset-slate-900"
+              class="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#ea580c] px-4 text-sm font-semibold text-white shadow-sm shadow-orange-600/20 transition-all hover:bg-orange-500 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ea580c] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0f1626]"
               @click="trackAffiliateClick(pick.offer, 'spotlight')"
             >
               {{ t.cta }}
@@ -655,14 +653,14 @@ function isNvme(dt: DriveType): boolean {
       <!-- Empty State -->
       <div
         v-if="!filteredOffers.length"
-        class="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900"
+        class="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#0f1626]"
       >
         <p class="text-base font-bold text-slate-900 dark:text-slate-100">{{ t.noResults }}</p>
         <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ t.noResultsSub }}</p>
         <button
           v-if="hasActiveFilters"
           type="button"
-          class="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-orange-700 px-4 py-2 text-xs font-semibold text-white transition hover:bg-orange-600"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl bg-[#4f46e5] px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500"
           @click="resetAllFilters"
         >
           <RotateCcw :size="13" />
@@ -675,19 +673,19 @@ function isNvme(dt: DriveType): boolean {
         <article
           v-for="offer in filteredOffers"
           :key="`${offer.part_number}-${offer.region}-${offer.store_name}`"
-          class="group grid min-w-0 items-center gap-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-orange-700/70 md:grid-cols-[116px_minmax(0,1fr)_164px_168px]"
+          class="group grid min-w-0 items-center gap-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-[#0f1626] dark:hover:border-indigo-500/60 md:grid-cols-[124px_minmax(0,1fr)_168px_168px]"
         >
           <!-- $/TB + Mobile Price Header -->
           <div class="flex items-center justify-between gap-3 md:block">
             <div
-              class="rounded-xl border border-orange-200/90 bg-gradient-to-b from-orange-50 to-amber-50/50 px-3 py-2.5 text-center dark:border-orange-800/70 dark:from-orange-950/50 dark:to-orange-950/20"
+              class="rounded-xl border border-indigo-200/80 bg-gradient-to-b from-indigo-50/80 to-slate-50/60 px-3 py-2.5 text-center dark:border-indigo-500/30 dark:from-indigo-950/60 dark:to-slate-900/80"
             >
               <div
-                class="text-lg font-extrabold tabular-nums text-orange-800 dark:text-orange-300"
+                class="text-lg font-extrabold tabular-nums text-indigo-950 dark:text-indigo-200"
               >
                 ${{ offer.price_per_tb_usd.toFixed(2) }}
               </div>
-              <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 {{ t.perTbUnit }}
               </div>
             </div>
@@ -699,7 +697,7 @@ function isNvme(dt: DriveType): boolean {
               </div>
               <div v-if="offer.list_price_local" class="flex items-center justify-end gap-1.5 text-xs tabular-nums">
                 <span class="text-slate-400 line-through">{{ fmtLocal(offer.currency, offer.list_price_local) }}</span>
-                <span v-if="offer.discount_pct" class="rounded-full bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+                <span v-if="offer.discount_pct" class="rounded-full bg-[#059669] px-2 py-0.5 text-[11px] font-bold text-white dark:bg-emerald-500 dark:text-slate-950">
                   -{{ offer.discount_pct.toFixed(0) }}%
                 </span>
               </div>
@@ -709,7 +707,7 @@ function isNvme(dt: DriveType): boolean {
           <!-- Specs & Badges -->
           <div class="min-w-0">
             <div class="flex flex-wrap items-baseline gap-2">
-              <h3 class="text-sm font-bold text-slate-900 transition-colors group-hover:text-orange-800 dark:text-slate-100 dark:group-hover:text-orange-300 sm:text-base">
+              <h3 class="text-sm font-bold text-slate-900 transition-colors group-hover:text-[#4f46e5] dark:text-slate-100 dark:group-hover:text-indigo-300 sm:text-base">
                 {{ offer.brand }} {{ offer.model }}
               </h3>
               <span class="font-mono text-xs text-slate-400">{{ offer.part_number }}</span>
@@ -718,8 +716,8 @@ function isNvme(dt: DriveType): boolean {
             <!-- Primary Specs Line (clean, scannable) -->
             <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
               <span class="inline-flex items-center gap-1 font-semibold">
-                <Zap v-if="isNvme(offer.drive_type)" :size="12" class="text-sky-600 dark:text-sky-400" />
-                <HardDrive v-else :size="12" class="text-orange-600 dark:text-orange-400" />
+                <Zap v-if="isNvme(offer.drive_type)" :size="12" class="text-[#4f46e5] dark:text-indigo-400" />
+                <HardDrive v-else :size="12" class="text-amber-600 dark:text-amber-400" />
                 {{ isNvme(offer.drive_type) ? 'NVMe' : 'HDD' }}
               </span>
               <span class="text-slate-300 dark:text-slate-700">•</span>
@@ -735,19 +733,19 @@ function isNvme(dt: DriveType): boolean {
               <RecordingTechBadge :tech="offer.recording_tech" />
               <span
                 v-if="offer.is_30d_low"
-                class="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:border-emerald-800/80 dark:bg-emerald-950/50 dark:text-emerald-300"
+                class="inline-flex items-center gap-1 rounded-md border border-emerald-300/90 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-900 dark:border-emerald-700/80 dark:bg-emerald-950/75 dark:text-emerald-200"
               >
                 <TrendingDown :size="11" /> {{ t.low30d }}
               </span>
               <span
                 v-if="offer.deal_badge"
-                class="rounded-md border border-orange-200 bg-orange-50 px-2 py-0.5 text-[11px] font-bold text-orange-800 dark:border-orange-800/80 dark:bg-orange-950/50 dark:text-orange-300"
+                class="rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-900 dark:border-indigo-700/80 dark:bg-indigo-950/75 dark:text-indigo-200"
               >
                 {{ offer.deal_badge }}
               </span>
               <span
                 v-if="offer.promo_label"
-                class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
+                class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300"
               >
                 {{ offer.promo_label }}
               </span>
@@ -765,7 +763,7 @@ function isNvme(dt: DriveType): boolean {
             </div>
             <div v-if="offer.list_price_local" class="mt-0.5 flex items-center justify-end gap-1.5 text-xs tabular-nums">
               <span class="text-slate-400 line-through">{{ fmtLocal(offer.currency, offer.list_price_local) }}</span>
-              <span v-if="offer.discount_pct" class="rounded-full bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+              <span v-if="offer.discount_pct" class="rounded-full bg-[#059669] px-2 py-0.5 text-[11px] font-bold text-white dark:bg-emerald-500 dark:text-slate-950">
                 -{{ offer.discount_pct.toFixed(0) }}%
               </span>
             </div>
@@ -781,7 +779,7 @@ function isNvme(dt: DriveType): boolean {
               :href="offer.affiliate_url"
               target="_blank"
               rel="nofollow sponsored noopener"
-              class="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-4 text-sm font-semibold text-white shadow-xs shadow-orange-700/15 transition-all hover:bg-orange-600 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:bg-orange-600 dark:hover:bg-orange-500 dark:focus-visible:ring-offset-slate-900"
+              class="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#ea580c] px-4 text-sm font-semibold text-white shadow-sm shadow-orange-600/20 transition-all hover:bg-orange-500 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ea580c] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0f1626]"
               @click="trackAffiliateClick(offer, 'list')"
             >
               {{ t.cta }}
