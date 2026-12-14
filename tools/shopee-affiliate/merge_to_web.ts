@@ -94,9 +94,9 @@ function main() {
   const syncedOffers: Record<string, unknown>[] = [];
 
   const sources = [
-    { file: SHOPEE_FILE, provider: "shopee-playwright-sync", store_name: "Shopee TH", region: "TH", currency: "THB", promo_label: "Shopee Affiliate Deal" },
-    { file: LAZADA_FILE, provider: "lazada-playwright-sync", store_name: "Lazada TH", region: "TH", currency: "THB", promo_label: "Lazada Affiliate Deal" },
-    { file: AMAZON_US_FILE, provider: "amazon-us-playwright-sync", store_name: "Amazon US", region: "US", currency: "USD", promo_label: "Amazon US Affiliate" },
+    { file: SHOPEE_FILE, provider: "shopee-playwright-sync", store_name: "Shopee TH", region: "TH", currency: "THB", promo_label: "Shopee Deal" },
+    { file: LAZADA_FILE, provider: "lazada-playwright-sync", store_name: "Lazada TH", region: "TH", currency: "THB", promo_label: "Lazada Deal" },
+    { file: AMAZON_US_FILE, provider: "amazon-us-playwright-sync", store_name: "Amazon US", region: "US", currency: "USD", promo_label: "Amazon US Deal" },
   ];
 
   for (const src of sources) {
@@ -135,7 +135,7 @@ function main() {
         price_per_tb_usd: pricePerTbUsd,
         avg_30d_usd: priceUsd,
         is_30d_low: false,
-        deal_badge: "🔗 Affiliate Sync",
+        deal_badge: null,
         promo_label: src.promo_label,
         in_stock: true,
         affiliate_url: item.affiliate_url,
