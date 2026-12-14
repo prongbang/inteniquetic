@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowDownRight, ArrowRight, HardDrive, Lock, ShieldCheck, Sparkles, Zap } from '@lucide/vue'
+import { ArrowDownRight, ArrowRight, HardDrive, ShieldCheck, Sparkles } from '@lucide/vue'
 import ProductSection from '@/components/launchpad/ProductSection.vue'
 import HddTopDealsSection from '@/components/deals/HddTopDealsSection.vue'
 import { useLocale } from '@/composables/useLocale'
@@ -23,11 +23,6 @@ const copy = computed(() =>
         visualDetail: 'คมชัดขึ้นอย่างเป็นธรรมชาติ',
         clarityLabel: 'ความคมชัดรายละเอียด',
         clarityValue: '98%',
-        features: [
-          { icon: Sparkles, tone: 'indigo' as const, title: 'ภาพคมชัดขึ้น', description: 'ขยายภาพและวิดีโอ 2x, 3x หรือ 4x โดยยังคงรายละเอียดให้ดูเป็นธรรมชาติ' },
-          { icon: Zap, tone: 'amber' as const, title: 'เริ่มใช้ได้ทันที', description: 'เปิดเครื่องมือแล้วทำงานต่อได้เลย ไม่ต้องติดตั้งหรือรอคิวสำหรับไฟล์ทั่วไป' },
-          { icon: Lock, tone: 'emerald' as const, title: 'ข้อมูลอยู่กับคุณ', description: 'ไม่ต้องมีบัญชี ไฟล์ใช้ประมวลผลงานและไม่นำไปฝึกโมเดล' },
-        ],
       }
     : {
         eyebrow: 'SOFTWARE BY INTENIQUETIC',
@@ -43,31 +38,8 @@ const copy = computed(() =>
         visualDetail: 'More detail. Still natural.',
         clarityLabel: 'Clarity & detail retention',
         clarityValue: '98%',
-        features: [
-          { icon: Sparkles, tone: 'indigo' as const, title: 'Natural enhancement', description: 'Upscale images and video 2x, 3x, or 4x while keeping detail clean and believable.' },
-          { icon: Zap, tone: 'amber' as const, title: 'Ready when you are', description: 'Open a tool and get to work. No install or long queue for everyday files.' },
-          { icon: Lock, tone: 'emerald' as const, title: 'Your files stay yours', description: 'No account required. Files are processed for the task and never used to train models.' },
-        ],
       },
 )
-
-const toneClasses = {
-  indigo: {
-    card: 'hover:border-indigo-300/90 dark:hover:border-indigo-500/50',
-    icon: 'bg-indigo-100/90 text-indigo-700 ring-1 ring-indigo-200/70 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/25',
-    number: 'text-indigo-600 dark:text-indigo-400',
-  },
-  amber: {
-    card: 'hover:border-amber-300/90 dark:hover:border-amber-500/50',
-    icon: 'bg-amber-100/90 text-amber-700 ring-1 ring-amber-200/70 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/25',
-    number: 'text-amber-700 dark:text-amber-400',
-  },
-  emerald: {
-    card: 'hover:border-emerald-300/90 dark:hover:border-emerald-500/50',
-    icon: 'bg-emerald-100/90 text-emerald-700 ring-1 ring-emerald-200/70 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/25',
-    number: 'text-emerald-700 dark:text-emerald-400',
-  },
-}
 </script>
 
 <template>
@@ -165,26 +137,6 @@ const toneClasses = {
         </div>
       </div>
     </header>
-
-    <section class="grid gap-5 border-y border-slate-200/80 py-8 dark:border-slate-800 sm:grid-cols-3 sm:gap-6 sm:py-9" :aria-label="locale === 'th' ? 'จุดเด่น' : 'What to expect'">
-      <article
-        v-for="(feature, index) in copy.features"
-        :key="feature.title"
-        :class="[
-          'flex gap-4 rounded-2xl border border-slate-200/85 bg-white/90 p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80 sm:block',
-          toneClasses[feature.tone].card,
-        ]"
-      >
-        <div :class="['flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:mb-4', toneClasses[feature.tone].icon]">
-          <component :is="feature.icon" :size="20" :stroke-width="1.8" />
-        </div>
-        <div>
-          <p :class="['mb-1.5 text-[11px] font-bold tabular-nums tracking-[0.15em]', toneClasses[feature.tone].number]">0{{ index + 1 }}</p>
-          <h2 class="text-base font-semibold tracking-tight text-slate-900 dark:text-white">{{ feature.title }}</h2>
-          <p class="mt-1.5 max-w-sm text-sm leading-6 text-slate-600 dark:text-slate-400">{{ feature.description }}</p>
-        </div>
-      </article>
-    </section>
 
     <HddTopDealsSection />
 
