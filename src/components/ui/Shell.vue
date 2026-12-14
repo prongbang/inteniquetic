@@ -61,17 +61,6 @@ function toggleTheme() {
             ]"
             ><span>{{ locale === 'th' ? 'ดีล HDD' : 'HDD Deals' }}</span><span class="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span></AppLink
           >
-          <AppLink
-            to="/privacy"
-            :aria-current="path === '/privacy' ? 'page' : undefined"
-            :class="[
-              'inline-flex min-h-10 items-center rounded-xl px-3.5 py-2 text-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 dark:focus-visible:ring-indigo-400 sm:text-sm',
-              path === '/privacy'
-                ? 'border border-indigo-200/90 bg-indigo-50 text-indigo-700 shadow-2xs dark:border-indigo-500/35 dark:bg-indigo-500/15 dark:text-indigo-300'
-                : 'text-slate-600 hover:bg-indigo-50/70 hover:text-indigo-700 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300',
-            ]"
-            >{{ locale === 'th' ? 'ความเป็นส่วนตัว' : 'Privacy' }}</AppLink
-          >
         </nav>
 
         <div class="col-start-2 row-start-1 flex items-center justify-end gap-2 sm:col-start-3">
