@@ -1,0 +1,61 @@
+# shlane configuration — https://github.com/prongbang/shlane
+#
+#   shlane list            show every lane
+#   shlane validate        check this file without running anything
+#   shlane run <lane>      run one
+version: 1
+
+lanes:
+  dev:
+    description: "Start the Vite development server"
+    steps:
+      - run: bun run dev
+
+  build:
+    description: "Build the frontend web app"
+    steps:
+      - run: bun install
+      - run: bun run build
+
+  login_shopee:
+    description: "Open browser to log in and save Shopee Affiliate session"
+    steps:
+      - run: cd tools/shopee-affiliate && bun run login.ts
+
+  login_lazada:
+    description: "Open browser to log in and save Lazada Affiliate session"
+    steps:
+      - run: cd tools/shopee-affiliate && bun run lazada_login.ts
+
+  sync_shopee:
+    description: "Sync Shopee TH prices & affiliate links (headed)"
+    steps:
+      - run: cd tools/shopee-affiliate && bun run sync_catalog.ts --headed
+
+  sync_lazada:
+    description: "Sync Lazada TH prices & affiliate links"
+    steps:
+      - run: cd tools/shopee-affiliate && bun run lazada_sync.ts
+
+  sync_amazon:
+    description: "Sync Amazon US prices & direct affiliate links"
+    steps:
+      - run: cd tools/shopee-affiliate && bun run amazon_sync.ts
+
+  merge_deals:
+    description: "Merge synced Shopee, Lazada, and Amazon offers into public/data/hdd-deals.json"
+    steps:
+      - run: cd tools/shopee-affiliate && bun run merge_to_web.ts
+
+  verify_links:
+    description: "Verify Shopee affiliate links are still in stock / active"
+    steps:
+      - run: cd tools/shopee-affiliate && bun run verify_links.ts --headed
+
+  sync_all:
+    description: "Sync Shopee, Lazada, Amazon US and merge into public/data/hdd-deals.json"
+    steps:
+      - run: cd tools/shopee-affiliate && bun run sync_catalog.ts --headed
+      - run: cd tools/shopee-affiliate && bun run lazada_sync.ts
+      - run: cd tools/shopee-affiliate && bun run amazon_sync.ts
+      - run: cd tools/shopee-affiliate && bun run merge_to_web.ts
