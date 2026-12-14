@@ -25,10 +25,10 @@ function label(name: string): string {
         :key="name"
         type="button"
         :class="[
-          'min-h-11 shrink-0 rounded-xl border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#090e1a]',
+          'min-h-11 shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 dark:focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-[#090d16]',
           activeFilter === name
-            ? 'border-orange-700 bg-orange-700 text-white shadow-xs shadow-orange-700/20 dark:border-orange-600 dark:bg-orange-600'
-            : 'border-slate-300/90 bg-white text-slate-700 hover:border-orange-400 hover:bg-orange-50/50 hover:text-orange-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:text-orange-300',
+            ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm shadow-indigo-600/20 dark:border-indigo-500 dark:bg-indigo-600 dark:text-white'
+            : 'border-slate-200/90 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/70 hover:text-indigo-700 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-500/50 dark:hover:bg-indigo-950/40 dark:hover:text-indigo-300',
         ]"
         @click="activeFilter = name"
       >

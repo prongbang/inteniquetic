@@ -38,7 +38,7 @@ function openAll() {
       />
     </div>
 
-    <p v-if="isCollapsed" class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ locale === 'th' ? 'ย่อหมวดหมู่นี้แล้ว' : 'Category is collapsed' }}</p>
+    <p v-if="isCollapsed" class="text-sm text-slate-500 dark:text-slate-400">{{ locale === 'th' ? 'ย่อหมวดหมู่นี้แล้ว' : 'Category is collapsed' }}</p>
     <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <ProjectCard v-for="link in category.links" :key="link.url" :url="link.url" />
     </div>

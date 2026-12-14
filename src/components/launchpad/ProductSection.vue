@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue'
 import { Check, Copy, ExternalLink, FileText, Image, Shield, Smartphone } from '@lucide/vue'
 import type { Component } from 'vue'
-import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import { useLocale } from '@/composables/useLocale'
 
@@ -29,7 +28,7 @@ const products: Product[] = [
     summaryTh: 'ขยายภาพและวิดีโอด้วย AI พร้อมขั้นตอนใช้งานที่เข้าใจง่าย เลือกผลลัพธ์ได้ 2x, 3x และ 4x',
     url: 'https://prongbang.github.io/ai-upscaler/',
     icon: Image,
-    iconTone: 'bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300',
+    iconTone: 'bg-indigo-100 text-indigo-700 ring-1 ring-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/30',
     highlights: ['Image & video', 'AI enhancement', '2x / 3x / 4x'],
     highlightsTh: ['ภาพและวิดีโอ', 'ปรับภาพด้วย AI', '2x / 3x / 4x'],
   },
@@ -42,7 +41,7 @@ const products: Product[] = [
     summaryTh: 'แอปเครื่องมือไฟล์ที่ประมวลผลบนอุปกรณ์ มีเครื่องมือ PDF, QR, รูปภาพ และ Zip โดยไม่ต้องมีบัญชีหรือพึ่งคลาวด์',
     url: 'https://play.google.com/store/apps/details?id=com.inteniquetic.tools&hl=en',
     icon: Smartphone,
-    iconTone: 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
+    iconTone: 'bg-sky-100 text-sky-700 ring-1 ring-sky-200/80 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-500/30',
     highlights: ['PDF / QR / Image / Zip', 'Works offline', 'No account'],
     highlightsTh: ['PDF / QR / รูปภาพ / Zip', 'ใช้งานออฟไลน์', 'ไม่ต้องมีบัญชี'],
   },
@@ -55,7 +54,7 @@ const products: Product[] = [
     summaryTh: 'จัดการ PDF บนอุปกรณ์ได้รวดเร็ว เน้นความเป็นส่วนตัวและความปลอดภัยด้วยการประมวลผลในเครื่อง',
     url: 'https://play.google.com/store/apps/details?id=tech.otel.pdfprox&hl=en',
     icon: FileText,
-    iconTone: 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
+    iconTone: 'bg-rose-100 text-rose-700 ring-1 ring-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30',
     highlights: ['On-device PDF tools', 'Privacy & security', 'Fast & lightweight'],
     highlightsTh: ['เครื่องมือ PDF ในเครื่อง', 'ความเป็นส่วนตัวและปลอดภัย', 'รวดเร็วและเบา'],
   },
@@ -68,7 +67,7 @@ const products: Product[] = [
     summaryTh: 'ไลบรารี Swift แบบโอเพนซอร์สสำหรับป้องกันภาพหน้าจอและการบันทึกหน้าจอในหน้าที่มีข้อมูลส่วนตัวบน iOS',
     url: 'https://github.com/prongbang/ScreenProtectorKit',
     icon: Shield,
-    iconTone: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+    iconTone: 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30',
     highlights: ['SwiftUI & UIKit', 'Apache 2.0', 'Free & open source'],
     highlightsTh: ['SwiftUI และ UIKit', 'Apache 2.0', 'ฟรีและโอเพนซอร์ส'],
   },
@@ -127,35 +126,37 @@ async function copyUrl(url: string) {
   <section class="space-y-6">
     <header class="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
         <div>
-          <p class="text-xs font-bold tracking-[0.2em] text-orange-700 dark:text-orange-300">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
             {{ text.label }}
           </p>
-          <h2 class="mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">{{ text.title }}</h2>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl dark:text-white">{{ text.title }}</h2>
           <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
             {{ text.description }}
           </p>
         </div>
-        <Badge :label="text.productCount(products.length)" tone="accent" />
+        <span class="inline-flex w-fit items-center rounded-full border border-indigo-200/80 bg-indigo-50 px-3 py-1 text-xs font-semibold tabular-nums text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+          {{ text.productCount(products.length) }}
+        </span>
       </header>
 
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <article
           v-for="product in localizedProducts"
           :key="product.url"
-          class="group flex min-w-0 flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-orange-700/70"
+          class="group flex min-w-0 flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/50"
         >
           <div class="flex h-full flex-col gap-4">
             <div class="flex items-center gap-3">
               <div
                 :class="[
-                  'grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105',
+                  'grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-transform duration-150 group-hover:scale-105',
                   product.iconTone,
                 ]"
               >
-                <component :is="product.icon" :size="24" />
+                <component :is="product.icon" :size="22" />
               </div>
               <div class="min-w-0">
-                <h3 class="text-base font-semibold tracking-tight text-slate-950 transition-colors group-hover:text-orange-800 dark:text-white dark:group-hover:text-orange-300">
+                <h3 class="text-base font-semibold tracking-tight text-slate-950 transition-colors group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300">
                   {{ product.name }}
                 </h3>
                 <p class="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
@@ -170,7 +171,7 @@ async function copyUrl(url: string) {
               <span
                 v-for="highlight in product.highlights"
                 :key="highlight"
-                class="border-l border-orange-600 pl-2 text-xs leading-5 text-slate-600 dark:border-orange-400 dark:text-slate-300"
+                class="border-l-2 border-indigo-500/70 pl-2 text-xs leading-5 text-slate-600 dark:border-indigo-400/70 dark:text-slate-300"
               >
                 {{ highlight }}
               </span>
@@ -182,10 +183,10 @@ async function copyUrl(url: string) {
               {{ product.url }}
             </p>
 
-            <div class="mt-auto flex flex-wrap items-center gap-2">
-              <Button class="min-h-11 justify-center" :label="text.open" variant="primary" :icon="ExternalLink" @click="open(product.url)" />
+            <div class="mt-auto flex flex-wrap items-center gap-2 pt-1">
+              <Button class="min-h-11 flex-1 justify-center" :label="text.open" variant="primary" :icon="ExternalLink" @click="open(product.url)" />
               <Button
-                class="min-h-11 justify-center"
+                class="min-h-11 flex-1 justify-center"
                 :label="copiedUrl === product.url ? text.copied : text.copyLink"
                 variant="secondary"
                 :icon="copiedUrl === product.url ? Check : Copy"
