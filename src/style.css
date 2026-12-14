@@ -15,15 +15,32 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  overflow-x: clip;
+
+  --surface-canvas: #faf8f4;
+  --surface-card: #ffffff;
+  --surface-subtle: #f3efe6;
+  --border-subtle: rgba(148, 163, 184, 0.28);
+  --accent-primary: #c2410c;
+  --accent-primary-hover: #ea580c;
 }
 
 .dark {
   color-scheme: dark;
+
+  --surface-canvas: #090e1a;
+  --surface-card: #111827;
+  --surface-subtle: #182235;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --accent-primary: #ea580c;
+  --accent-primary-hover: #f97316;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  overflow-x: clip;
 }
 
 a,

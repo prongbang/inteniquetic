@@ -43,54 +43,57 @@ const copy = computed(() =>
 </script>
 
 <template>
-  <main class="mx-auto flex w-full max-w-6xl flex-col gap-16 overflow-y-auto px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
+  <main class="mx-auto flex w-full max-w-6xl flex-col gap-12 overflow-y-auto px-5 py-10 sm:gap-16 sm:px-8 sm:py-14 lg:px-10">
     <header class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
       <div class="max-w-2xl">
-        <p class="text-xs font-bold tracking-[0.2em] text-orange-700 dark:text-orange-300">{{ copy.eyebrow }}</p>
+        <p class="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 text-xs font-bold tracking-[0.16em] text-orange-800 dark:border-orange-500/30 dark:bg-orange-500/10 dark:text-orange-300">
+          {{ copy.eyebrow }}
+        </p>
         <h1 class="mt-5 max-w-xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-slate-950 dark:text-white sm:text-5xl lg:text-[3.6rem]">
           {{ copy.title }}
         </h1>
         <p class="mt-6 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg sm:leading-8">
           {{ copy.intro }}
         </p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
           <a
             href="#products"
-            class="inline-flex min-h-12 items-center gap-2 rounded-lg bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:bg-white dark:text-slate-950 dark:hover:bg-orange-100 dark:focus-visible:ring-offset-slate-950"
+            class="group inline-flex min-h-12 items-center gap-2 rounded-xl bg-orange-700 px-6 text-sm font-semibold text-white shadow-md shadow-orange-700/20 transition-all hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-600/25 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:bg-orange-600 dark:hover:bg-orange-500 dark:focus-visible:ring-offset-[#090e1a]"
           >
             {{ copy.exploreProducts }}
-            <ArrowDownRight :size="17" />
+            <ArrowDownRight :size="17" class="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
           </a>
           <a
             href="/hdd"
-            class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 dark:text-slate-300 dark:hover:text-orange-300"
+            class="inline-flex min-h-12 items-center gap-2 rounded-xl border border-slate-300/90 bg-white px-5 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:-translate-y-0.5 hover:border-orange-400 hover:bg-orange-50/60 hover:text-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-orange-500/60 dark:hover:bg-slate-800 dark:hover:text-orange-300"
           >
-            <HardDrive :size="17" />
+            <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <HardDrive :size="17" class="text-orange-700 dark:text-orange-400" />
             {{ copy.storageDeals }}
           </a>
         </div>
-        <p class="mt-7 inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-          <ShieldCheck :size="16" class="text-orange-700 dark:text-orange-300" />
+        <p class="mt-7 inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400">
+          <ShieldCheck :size="16" class="text-emerald-600 dark:text-emerald-400" />
           {{ copy.privacyNote }}
         </p>
       </div>
 
-      <div class="relative mx-auto flex aspect-[1.1/1] w-full max-w-md items-center justify-center overflow-hidden rounded-2xl bg-[#e86b35] p-8 text-white sm:p-10">
+      <div class="relative mx-auto flex aspect-[1.1/1] w-full max-w-md items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#ea580c] via-[#e86b35] to-[#b45309] p-7 text-white shadow-xl shadow-orange-700/20 sm:p-10">
         <div aria-hidden="true" class="absolute inset-0 opacity-20" style="background-image: linear-gradient(135deg, transparent 49.7%, rgba(255,255,255,.55) 50%, transparent 50.3%); background-size: 28px 28px"></div>
-        <div class="relative flex h-full w-full flex-col justify-between border border-white/35 p-5 sm:p-7">
+        <div class="relative flex h-full w-full flex-col justify-between rounded-2xl border border-white/35 bg-white/5 p-5 backdrop-blur-[1px] sm:p-7">
           <div class="flex items-start justify-between gap-3">
             <p class="max-w-40 text-[11px] font-bold tracking-[0.16em]">{{ copy.visualLabel }}</p>
-            <span class="h-2 w-2 rounded-full bg-white"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-amber-200 shadow-xs"></span>
           </div>
           <div>
             <p class="text-[clamp(5rem,12vw,8.5rem)] font-semibold leading-[0.82] tracking-[-0.09em]">4<span class="text-[0.42em] tracking-[-0.04em]">×</span></p>
-            <p class="mt-5 max-w-40 text-sm font-medium leading-5 text-white/85">{{ copy.visualDetail }}</p>
+            <p class="mt-5 max-w-40 text-sm font-medium leading-5 text-white/90">{{ copy.visualDetail }}</p>
           </div>
           <div aria-hidden="true" class="flex items-end gap-1.5">
-            <span class="h-3 w-8 bg-white/40"></span>
-            <span class="h-5 w-8 bg-white/55"></span>
-            <span class="h-8 w-8 bg-white/70"></span>
-            <span class="h-11 w-8 bg-white"></span>
+            <span class="h-3 w-8 rounded-xs bg-white/40"></span>
+            <span class="h-5 w-8 rounded-xs bg-white/55"></span>
+            <span class="h-8 w-8 rounded-xs bg-white/75"></span>
+            <span class="h-11 w-8 rounded-xs bg-white"></span>
             <span class="ml-2 h-px flex-1 bg-white/55"></span>
           </div>
         </div>
@@ -98,15 +101,15 @@ const copy = computed(() =>
       </div>
     </header>
 
-    <section class="grid gap-8 border-y border-slate-200 py-8 dark:border-slate-800 sm:grid-cols-3 sm:gap-7 sm:py-9" :aria-label="locale === 'th' ? 'จุดเด่น' : 'What to expect'">
-      <article v-for="(feature, index) in copy.features" :key="feature.title" class="flex gap-4 sm:block">
-        <div class="shrink-0 text-orange-700 dark:text-orange-300 sm:mb-5">
-          <component :is="feature.icon" :size="21" :stroke-width="1.7" />
+    <section class="grid gap-5 border-y border-slate-200/80 py-8 dark:border-slate-800 sm:grid-cols-3 sm:gap-6 sm:py-9" :aria-label="locale === 'th' ? 'จุดเด่น' : 'What to expect'">
+      <article v-for="(feature, index) in copy.features" :key="feature.title" class="flex gap-4 rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-2xs transition-all hover:border-orange-300/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-orange-800/70 sm:block">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-100/90 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300 sm:mb-4">
+          <component :is="feature.icon" :size="20" :stroke-width="1.8" />
         </div>
         <div>
-          <p class="mb-2 text-[11px] font-semibold tabular-nums tracking-[0.15em] text-slate-400 dark:text-slate-500">0{{ index + 1 }}</p>
+          <p class="mb-1.5 text-[11px] font-bold tabular-nums tracking-[0.15em] text-orange-700/80 dark:text-orange-400/80">0{{ index + 1 }}</p>
           <h2 class="text-base font-semibold tracking-tight text-slate-900 dark:text-white">{{ feature.title }}</h2>
-          <p class="mt-2 max-w-sm text-sm leading-6 text-slate-600 dark:text-slate-400">{{ feature.description }}</p>
+          <p class="mt-1.5 max-w-sm text-sm leading-6 text-slate-600 dark:text-slate-400">{{ feature.description }}</p>
         </div>
       </article>
     </section>

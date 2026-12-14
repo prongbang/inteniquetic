@@ -37,29 +37,24 @@ const visibleCategories = computed(() =>
 </script>
 
 <template>
-  <main class="hide-scrollbar mx-auto flex w-full max-w-6xl flex-col gap-8 overflow-y-auto px-4 py-8 sm:px-6 lg:px-8">
-    <header
-      class="relative overflow-hidden rounded-[2rem] border border-white/20 bg-gradient-to-br from-slate-950 via-blue-950 to-cyan-900 p-8 text-white shadow-[0_24px_64px_-28px_rgba(2,6,23,0.85)]"
-    >
-      <div class="pointer-events-none absolute inset-0 opacity-20">
-        <div class="absolute -top-16 left-1/3 h-40 w-40 rounded-full bg-cyan-300 blur-3xl"></div>
-        <div class="absolute -bottom-20 right-0 h-48 w-48 rounded-full bg-blue-400 blur-3xl"></div>
-      </div>
-      <div class="relative">
-        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200/80">{{ locale === 'th' ? 'คลังโปรเจกต์' : 'Developer Hub' }}</p>
-        <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{{ locale === 'th' ? 'พื้นที่รวมเครื่องมือนักพัฒนา' : 'Dev Launchpad' }}</h1>
-        <p class="mt-3 max-w-3xl text-sm text-slate-100/90 sm:text-base">
+  <main class="mx-auto flex w-full max-w-6xl flex-col gap-12 px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
+    <header class="max-w-3xl border-b border-slate-200/80 pb-7 dark:border-slate-800">
+      <p class="inline-flex items-center rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 text-xs font-bold tracking-[0.16em] text-orange-800 dark:border-orange-500/30 dark:bg-orange-500/10 dark:text-orange-300">{{ locale === 'th' ? 'คลังโปรเจกต์' : 'Developer Hub' }}</p>
+      <h1 class="mt-4 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+        {{ locale === 'th' ? 'พื้นที่รวมเครื่องมือนักพัฒนา' : 'Dev Launchpad' }}
+      </h1>
+      <p class="mt-3.5 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
           {{ locale === 'th' ? 'รวมโปรเจกต์ เครื่องมือ และไลบรารีไว้ในที่เดียว ค้นหาและกรองตามเทคโนโลยี แล้วเปิดดูได้ทันที' : 'A modern catalog of projects, tools, and libraries. Search fast, filter by stack, and open workflows in one click.' }}
-        </p>
-      </div>
-      <FilterBar v-model="query" v-model:active-filter="activeFilter" :filter-names="filterNames" />
+      </p>
     </header>
 
     <ProductSection />
 
     <HighlightSection />
 
-    <section class="space-y-6">
+    <section class="space-y-5 border-t border-slate-200 pt-7 dark:border-slate-800">
+      <FilterBar v-model="query" v-model:active-filter="activeFilter" :filter-names="filterNames" />
+      <div class="space-y-3">
       <Section
         v-if="visibleCategories.length === 0"
         :title="locale === 'th' ? 'ไม่พบผลลัพธ์' : 'No results'"
@@ -76,6 +71,7 @@ const visibleCategories = computed(() =>
         :is-collapsed="isCollapsed(category.name)"
         @toggle="toggleCollapsed"
       />
+      </div>
     </section>
   </main>
 </template>

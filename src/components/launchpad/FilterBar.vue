@@ -15,20 +15,20 @@ function label(name: string): string {
 </script>
 
 <template>
-  <div class="mt-6 grid gap-3 sm:grid-cols-3">
-    <div class="sm:col-span-2">
+  <div class="flex flex-col gap-3">
+    <div>
       <SearchInput v-model="query" :placeholder="locale === 'th' ? 'ค้นหาโปรเจกต์หรือหมวดหมู่' : 'Search projects or categories'" />
     </div>
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
       <button
         v-for="name in filterNames"
         :key="name"
         type="button"
         :class="[
-          'rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wide backdrop-blur transition',
+          'min-h-11 shrink-0 rounded-xl border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#090e1a]',
           activeFilter === name
-            ? 'border-white/30 bg-white/20 text-white shadow-sm'
-            : 'border-transparent bg-slate-100/10 text-white/90 hover:bg-slate-100/20',
+            ? 'border-orange-700 bg-orange-700 text-white shadow-xs shadow-orange-700/20 dark:border-orange-600 dark:bg-orange-600'
+            : 'border-slate-300/90 bg-white text-slate-700 hover:border-orange-400 hover:bg-orange-50/50 hover:text-orange-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:text-orange-300',
         ]"
         @click="activeFilter = name"
       >

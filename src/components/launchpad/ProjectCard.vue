@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { Check, Copy, ExternalLink } from '@lucide/vue'
-import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import { hostType, makeTitle } from '@/lib/launchpad-utils'
 import { useLocale } from '@/composables/useLocale'
@@ -36,17 +35,18 @@ async function copy() {
 
 <template>
   <article
-    class="space-y-3 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50 p-4 shadow-[0_14px_34px_-24px_rgba(15,23,42,0.45)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(15,23,42,0.6)] dark:border-slate-800/80 dark:from-slate-900 dark:to-slate-950/60"
+    class="group flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-orange-700/70"
   >
-    <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <Badge :label="localizedKind" />
+    <div class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+      <span class="rounded-md bg-orange-50 px-2 py-0.5 font-semibold text-orange-800 dark:bg-orange-950/60 dark:text-orange-300">{{ localizedKind }}</span>
+      <span aria-hidden="true" class="text-slate-300 dark:text-slate-600">·</span>
       <span>{{ host }}</span>
     </div>
-    <h3 class="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{{ title }}</h3>
+    <h3 class="break-words text-base font-semibold leading-6 tracking-tight text-slate-950 transition-colors group-hover:text-orange-800 dark:text-white dark:group-hover:text-orange-300">{{ title }}</h3>
     <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ url }}</p>
-    <div class="flex items-center gap-2">
-      <Button :label="locale === 'th' ? 'เปิด' : 'Open'" variant="primary" :icon="ExternalLink" @click="open" />
-      <Button :label="copied ? (locale === 'th' ? 'คัดลอกแล้ว' : 'Copied') : (locale === 'th' ? 'คัดลอก' : 'Copy')" variant="secondary" :icon="copied ? Check : Copy" @click="copy" />
+    <div class="mt-auto flex flex-wrap gap-2 pt-1">
+      <Button class="min-h-11 flex-1 justify-center" :label="locale === 'th' ? 'เปิด' : 'Open'" variant="primary" :icon="ExternalLink" @click="open" />
+      <Button class="min-h-11 flex-1 justify-center" :label="copied ? (locale === 'th' ? 'คัดลอกแล้ว' : 'Copied') : (locale === 'th' ? 'คัดลอก' : 'Copy')" variant="secondary" :icon="copied ? Check : Copy" @click="copy" />
     </div>
   </article>
 </template>

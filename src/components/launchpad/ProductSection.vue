@@ -14,6 +14,7 @@ interface Product {
   summaryTh: string
   url: string
   icon: Component
+  iconTone: string
   highlights: string[]
   highlightsTh: string[]
 }
@@ -28,6 +29,7 @@ const products: Product[] = [
     summaryTh: 'ขยายภาพและวิดีโอด้วย AI พร้อมขั้นตอนใช้งานที่เข้าใจง่าย เลือกผลลัพธ์ได้ 2x, 3x และ 4x',
     url: 'https://prongbang.github.io/ai-upscaler/',
     icon: Image,
+    iconTone: 'bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300',
     highlights: ['Image & video', 'AI enhancement', '2x / 3x / 4x'],
     highlightsTh: ['ภาพและวิดีโอ', 'ปรับภาพด้วย AI', '2x / 3x / 4x'],
   },
@@ -40,6 +42,7 @@ const products: Product[] = [
     summaryTh: 'แอปเครื่องมือไฟล์ที่ประมวลผลบนอุปกรณ์ มีเครื่องมือ PDF, QR, รูปภาพ และ Zip โดยไม่ต้องมีบัญชีหรือพึ่งคลาวด์',
     url: 'https://play.google.com/store/apps/details?id=com.inteniquetic.tools&hl=en',
     icon: Smartphone,
+    iconTone: 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
     highlights: ['PDF / QR / Image / Zip', 'Works offline', 'No account'],
     highlightsTh: ['PDF / QR / รูปภาพ / Zip', 'ใช้งานออฟไลน์', 'ไม่ต้องมีบัญชี'],
   },
@@ -52,6 +55,7 @@ const products: Product[] = [
     summaryTh: 'จัดการ PDF บนอุปกรณ์ได้รวดเร็ว เน้นความเป็นส่วนตัวและความปลอดภัยด้วยการประมวลผลในเครื่อง',
     url: 'https://play.google.com/store/apps/details?id=tech.otel.pdfprox&hl=en',
     icon: FileText,
+    iconTone: 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
     highlights: ['On-device PDF tools', 'Privacy & security', 'Fast & lightweight'],
     highlightsTh: ['เครื่องมือ PDF ในเครื่อง', 'ความเป็นส่วนตัวและปลอดภัย', 'รวดเร็วและเบา'],
   },
@@ -64,6 +68,7 @@ const products: Product[] = [
     summaryTh: 'ไลบรารี Swift แบบโอเพนซอร์สสำหรับป้องกันภาพหน้าจอและการบันทึกหน้าจอในหน้าที่มีข้อมูลส่วนตัวบน iOS',
     url: 'https://github.com/prongbang/ScreenProtectorKit',
     icon: Shield,
+    iconTone: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
     highlights: ['SwiftUI & UIKit', 'Apache 2.0', 'Free & open source'],
     highlightsTh: ['SwiftUI และ UIKit', 'Apache 2.0', 'ฟรีและโอเพนซอร์ส'],
   },
@@ -119,8 +124,8 @@ async function copyUrl(url: string) {
 </script>
 
 <template>
-  <section class="space-y-7">
-      <header class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+  <section class="space-y-6">
+    <header class="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
         <div>
           <p class="text-xs font-bold tracking-[0.2em] text-orange-700 dark:text-orange-300">
             {{ text.label }}
@@ -130,24 +135,27 @@ async function copyUrl(url: string) {
             {{ text.description }}
           </p>
         </div>
-        <Badge :label="text.productCount(products.length)" />
+        <Badge :label="text.productCount(products.length)" tone="accent" />
       </header>
 
-      <div class="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <article
           v-for="product in localizedProducts"
           :key="product.url"
-          class="group flex min-w-0 flex-col border-t border-slate-300 pt-5 dark:border-slate-700"
+          class="group flex min-w-0 flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-orange-700/70"
         >
-          <div class="flex h-full flex-col gap-5">
+          <div class="flex h-full flex-col gap-4">
             <div class="flex items-center gap-3">
               <div
-                class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300"
+                :class="[
+                  'grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105',
+                  product.iconTone,
+                ]"
               >
-                <component :is="product.icon" :size="26" />
+                <component :is="product.icon" :size="24" />
               </div>
               <div class="min-w-0">
-                <h3 class="text-lg font-extrabold tracking-tight text-slate-950 dark:text-white">
+                <h3 class="text-base font-semibold tracking-tight text-slate-950 transition-colors group-hover:text-orange-800 dark:text-white dark:group-hover:text-orange-300">
                   {{ product.name }}
                 </h3>
                 <p class="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
@@ -156,13 +164,13 @@ async function copyUrl(url: string) {
               </div>
             </div>
 
-            <p class="min-h-16 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ product.summary }}</p>
+            <p class="text-sm leading-6 text-slate-600 dark:text-slate-300">{{ product.summary }}</p>
 
             <div class="flex flex-wrap gap-2">
               <span
                 v-for="highlight in product.highlights"
                 :key="highlight"
-                class="border-l-2 border-orange-600 pl-2 text-xs font-medium text-slate-600 dark:border-orange-400 dark:text-slate-300"
+                class="border-l border-orange-600 pl-2 text-xs leading-5 text-slate-600 dark:border-orange-400 dark:text-slate-300"
               >
                 {{ highlight }}
               </span>
@@ -175,8 +183,9 @@ async function copyUrl(url: string) {
             </p>
 
             <div class="mt-auto flex flex-wrap items-center gap-2">
-              <Button :label="text.open" variant="primary" :icon="ExternalLink" @click="open(product.url)" />
+              <Button class="min-h-11 justify-center" :label="text.open" variant="primary" :icon="ExternalLink" @click="open(product.url)" />
               <Button
+                class="min-h-11 justify-center"
                 :label="copiedUrl === product.url ? text.copied : text.copyLink"
                 variant="secondary"
                 :icon="copiedUrl === product.url ? Check : Copy"

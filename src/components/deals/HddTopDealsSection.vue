@@ -2,8 +2,9 @@
 import { computed, onMounted, ref } from 'vue'
 import { ArrowRight, ExternalLink, HardDrive } from '@lucide/vue'
 import AppLink from '@/components/ui/AppLink.vue'
+import RecordingTechBadge from '@/components/deals/RecordingTechBadge.vue'
 import { useLocale } from '@/composables/useLocale'
-import { isValidStorageDealsReport } from '@/lib/storageDeals'
+import { fetchStorageDealsReport } from '@/lib/storageDeals'
 import { trackAffiliateClick } from '@/lib/analytics'
 import type { StorageOffer } from '@/types/storageDeals'
 
@@ -54,10 +55,7 @@ const topOffers = computed(() => {
 
 onMounted(async () => {
   try {
-    const response = await fetch('/data/hdd-deals.json', { cache: 'no-store' })
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const payload: unknown = await response.json()
-    if (!isValidStorageDealsReport(payload)) throw new Error('Invalid storage deals report')
+    const payload = await fetchStorageDealsReport()
     offers.value = payload.offers
   } catch {
     failed.value = true
@@ -79,18 +77,18 @@ const flags: Record<string, string> = { US: '🇺🇸', TH: '🇹🇭', UK: '�
 
 <template>
   <section class="flex flex-col gap-5" aria-labelledby="home-hdd-deals-title">
-    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <header class="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">{{ copy.eyebrow }}</p>
-        <h2 id="home-hdd-deals-title" class="mt-1 flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
-          <HardDrive :size="22" class="text-cyan-600 dark:text-cyan-400" />
+        <p class="text-xs font-bold tracking-[0.2em] text-orange-700 dark:text-orange-300">{{ copy.eyebrow }}</p>
+        <h2 id="home-hdd-deals-title" class="mt-2 flex items-center gap-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          <HardDrive :size="21" class="text-orange-700 dark:text-orange-300" />
           {{ copy.title }}
         </h2>
         <p class="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{{ copy.subtitle }}</p>
       </div>
       <AppLink
         to="/hdd"
-        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-cyan-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+        class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-orange-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
       >
         {{ copy.viewAll }}
         <ArrowRight :size="16" />
@@ -98,7 +96,7 @@ const flags: Record<string, string> = { US: '🇺🇸', TH: '🇹🇭', UK: '�
     </header>
 
     <div v-if="loading" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-busy="true" :aria-label="copy.loading">
-      <div v-for="index in 4" :key="index" class="h-48 animate-pulse rounded-3xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900" />
+      <div v-for="index in 4" :key="index" class="h-48 animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900" />
     </div>
     <p v-else-if="failed" role="alert" class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
       {{ copy.error }}
@@ -110,25 +108,43 @@ const flags: Record<string, string> = { US: '🇺🇸', TH: '🇹🇭', UK: '�
       <article
         v-for="(offer, index) in topOffers"
         :key="`${offer.part_number}-${offer.region}-${offer.store_name}`"
-        class="flex min-w-0 flex-col gap-4 rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-[0_12px_36px_-24px_rgba(15,23,42,0.4)] dark:border-slate-800/80 dark:bg-slate-900/80"
+        :class="[
+          'group flex min-w-0 flex-col gap-4 rounded-2xl border bg-white p-5 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md dark:bg-slate-900',
+          index === 0
+            ? 'border-orange-300 ring-1 ring-orange-200/70 hover:border-orange-400 dark:border-orange-600/60 dark:ring-orange-500/20'
+            : 'border-slate-200/90 hover:border-orange-300 dark:border-slate-800 dark:hover:border-orange-700/70',
+        ]"
       >
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-xs font-bold tabular-nums text-cyan-700 dark:text-cyan-300">{{ String(index + 1).padStart(2, '0') }}</span>
-          <span v-if="offer.recording_tech === 'CMR'" class="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">CMR</span>
+        <div class="flex items-center justify-between gap-2">
+          <span
+            :class="[
+              'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums',
+              index === 0
+                ? 'bg-orange-100 text-orange-800 dark:bg-orange-500/20 dark:text-orange-300'
+                : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+            ]"
+          >
+            #{{ String(index + 1).padStart(2, '0') }}
+          </span>
+          <RecordingTechBadge :tech="offer.recording_tech" align="right" />
         </div>
         <div class="min-w-0">
-          <h3 class="line-clamp-2 min-h-12 text-base font-bold text-slate-900 dark:text-slate-100">{{ offer.brand }} {{ offer.model }}</h3>
-          <p class="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">{{ flags[offer.region] }} {{ offer.store_name }} · {{ offer.capacity_tb }}TB</p>
+          <h3 class="text-base font-semibold leading-6 text-slate-900 transition-colors group-hover:text-orange-800 dark:text-slate-100 dark:group-hover:text-orange-300">{{ offer.brand }} {{ offer.model }}</h3>
+          <p class="mt-1 flex flex-wrap gap-x-1.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
+            <span class="font-semibold text-slate-700 dark:text-slate-300">{{ offer.capacity_tb }}TB</span><span aria-hidden="true">·</span><span>{{ flags[offer.region] }} {{ offer.store_name }}</span>
+          </p>
         </div>
-        <div class="mt-auto border-t border-slate-100 pt-3 dark:border-slate-800">
-          <p class="text-lg font-extrabold tabular-nums text-slate-900 dark:text-white">{{ formatPrice(offer) }}</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400">${{ offer.price_per_tb_usd.toFixed(2) }} {{ copy.perTb }}</p>
+        <div class="mt-auto flex items-baseline justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+          <p class="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">{{ formatPrice(offer) }}</p>
+          <span class="rounded-lg bg-orange-50 px-2 py-0.5 text-xs font-bold tabular-nums text-orange-800 dark:bg-orange-950/60 dark:text-orange-300">
+            ${{ offer.price_per_tb_usd.toFixed(2) }} {{ copy.perTb }}
+          </span>
         </div>
         <a
           :href="offer.affiliate_url"
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
-          class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-200 dark:hover:text-cyan-300"
+          class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-3 text-sm font-semibold text-white shadow-xs shadow-orange-700/15 transition-all hover:bg-orange-600 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:bg-orange-600 dark:hover:bg-orange-500 dark:focus-visible:ring-offset-slate-900"
           @click="trackAffiliateClick(offer, 'home_top')"
         >
           {{ copy.deal }}

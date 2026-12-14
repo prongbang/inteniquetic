@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Check, Copy, ExternalLink, Shield } from '@lucide/vue'
+import { Check, Copy, ExternalLink } from '@lucide/vue'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import { useLocale } from '@/composables/useLocale'
@@ -53,22 +53,15 @@ async function copy(url: string) {
 
 <template>
   <section
-    class="animate-in fade-in slide-in-from-bottom-3 relative overflow-hidden rounded-[2rem] border border-cyan-200/70 bg-gradient-to-br from-cyan-50 via-white to-slate-100 p-5 shadow-[0_20px_56px_-32px_rgba(8,145,178,0.55)] duration-500 dark:border-cyan-900/70 dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950/70"
+    class="space-y-6"
   >
-    <div
-      class="pointer-events-none absolute -right-14 -top-16 h-40 w-40 rounded-full bg-cyan-300/40 blur-3xl dark:bg-cyan-500/20"
-    ></div>
-    <div
-      class="pointer-events-none absolute -bottom-20 left-8 h-40 w-40 rounded-full bg-blue-400/30 blur-3xl dark:bg-blue-500/20"
-    ></div>
-
-    <div class="relative space-y-5">
-      <header class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="space-y-5">
+      <header class="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-700 dark:text-cyan-300">
+          <p class="text-xs font-bold tracking-[0.2em] text-orange-700 dark:text-orange-300">
             {{ locale === 'th' ? 'ผลงานเด่น' : 'Highlight' }}
           </p>
-          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
             {{ locale === 'th' ? 'ไลบรารีแนะนำ' : 'Featured Libraries' }}
           </h2>
           <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
@@ -82,38 +75,33 @@ async function copy(url: string) {
         <article
           v-for="project in highlightProjects"
           :key="project.url"
-          class="group relative overflow-hidden rounded-3xl border border-white/80 bg-white/90 p-5 shadow-[0_18px_44px_-28px_rgba(15,23,42,0.55)] backdrop-blur transition hover:-translate-y-0.5 hover:shadow-[0_26px_54px_-28px_rgba(8,145,178,0.55)] dark:border-slate-800/80 dark:bg-slate-900/80"
+          class="group flex min-w-0 flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-orange-700/70"
         >
-          <div
-            class="absolute right-4 top-4 text-cyan-500/20 transition group-hover:scale-110 dark:text-cyan-300/20"
-          >
-            <Shield :size="72" />
-          </div>
-
-          <div class="relative space-y-4">
+          <div class="flex h-full flex-col gap-4">
             <div class="flex items-center gap-2">
-              <Badge :label="project.platform" />
-              <Badge label="GitHub" />
+              <Badge :label="project.platform" :tone="project.platform === 'Flutter' ? 'sky' : 'accent'" />
+              <Badge label="GitHub" tone="neutral" />
             </div>
 
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-slate-950 dark:text-white">
+              <h3 class="text-base font-semibold tracking-tight text-slate-950 transition-colors group-hover:text-orange-800 dark:text-white dark:group-hover:text-orange-300">
                 {{ project.title }}
               </h3>
-              <p class="mt-2 min-h-12 text-sm leading-6 text-slate-600 dark:text-slate-300">
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 {{ locale === 'th' ? project.descriptionTh : project.description }}
               </p>
             </div>
 
             <p
-              class="truncate rounded-2xl border border-slate-200/80 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-400"
+              class="truncate text-xs font-medium text-slate-500 dark:text-slate-400"
             >
               {{ project.url }}
             </p>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <Button :label="locale === 'th' ? 'เปิด' : 'Open'" variant="primary" :icon="ExternalLink" @click="open(project.url)" />
+            <div class="mt-auto flex flex-wrap items-center gap-2 pt-1">
+              <Button class="min-h-11 justify-center" :label="locale === 'th' ? 'เปิด' : 'Open'" variant="primary" :icon="ExternalLink" @click="open(project.url)" />
               <Button
+                class="min-h-11 justify-center"
                 :label="copiedUrl === project.url ? (locale === 'th' ? 'คัดลอกแล้ว' : 'Copied') : (locale === 'th' ? 'คัดลอก' : 'Copy')"
                 variant="secondary"
                 :icon="copiedUrl === project.url ? Check : Copy"
