@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowDownRight, ArrowRight, HardDrive, ShieldCheck, Sparkles } from '@lucide/vue'
+import { ArrowDownRight, HardDrive, ShieldCheck } from '@lucide/vue'
+import HeroIllustration from '@/components/home/HeroIllustration.vue'
 import ProductSection from '@/components/launchpad/ProductSection.vue'
 import HddTopDealsSection from '@/components/deals/HddTopDealsSection.vue'
 import { useLocale } from '@/composables/useLocale'
@@ -16,13 +17,6 @@ const copy = computed(() =>
         exploreProducts: 'เลือกดูผลิตภัณฑ์',
         storageDeals: 'ดีล HDD และ SSD',
         privacyNote: 'ไฟล์ของคุณยังเป็นของคุณ',
-        visualLabel: 'AI UPSCALER',
-        visualBadge: 'ประมวลผลบนเครื่อง',
-        visualFrom: 'ต้นฉบับ',
-        visualTo: 'คมชัดระดับ HD/4K',
-        visualDetail: 'คมชัดขึ้นอย่างเป็นธรรมชาติ',
-        clarityLabel: 'ความคมชัดรายละเอียด',
-        clarityValue: '98%',
       }
     : {
         eyebrow: 'SOFTWARE BY INTENIQUETIC',
@@ -31,13 +25,6 @@ const copy = computed(() =>
         exploreProducts: 'Explore products',
         storageDeals: 'HDD & SSD deals',
         privacyNote: 'Your files stay yours',
-        visualLabel: 'AI UPSCALER',
-        visualBadge: 'LOCAL ENGINE',
-        visualFrom: 'Source',
-        visualTo: 'Crisp Detail',
-        visualDetail: 'More detail. Still natural.',
-        clarityLabel: 'Clarity & detail retention',
-        clarityValue: '98%',
       },
 )
 </script>
@@ -87,55 +74,7 @@ const copy = computed(() =>
         </p>
       </div>
 
-      <div class="relative mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-br from-[#0f172a] via-[#090d16] to-[#171e3a] p-6 text-white shadow-2xl shadow-indigo-950/20 dark:border-indigo-500/25 dark:shadow-black/50 sm:p-7">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 opacity-20"
-          style="background-image: radial-gradient(rgba(129, 140, 248, 0.35) 1px, transparent 1px); background-size: 18px 18px"
-        ></div>
-        <div aria-hidden="true" class="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-indigo-500/25 blur-2xl"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -left-10 h-36 w-36 rounded-full bg-orange-500/15 blur-2xl"></div>
-
-        <div class="relative flex flex-col gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xs">
-          <div class="flex items-center justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] text-indigo-300">
-              <Sparkles :size="13" class="text-indigo-400" />
-              {{ copy.visualLabel }}
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-              {{ copy.visualBadge }}
-            </span>
-          </div>
-
-          <div class="grid grid-cols-[1fr_auto_1.25fr] items-center gap-3">
-            <div class="rounded-xl border border-slate-700/80 bg-slate-900/90 p-3.5 text-center">
-              <p class="text-[11px] font-medium text-slate-400">{{ copy.visualFrom }}</p>
-              <p class="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-slate-300">1<span class="text-base text-slate-400">×</span></p>
-            </div>
-
-            <div class="flex h-8 w-8 items-center justify-center rounded-full border border-indigo-400/30 bg-indigo-500/20 text-indigo-300" aria-hidden="true">
-              <ArrowRight :size="15" />
-            </div>
-
-            <div class="rounded-xl border border-indigo-400/40 bg-gradient-to-br from-indigo-500/25 via-indigo-600/15 to-orange-500/15 p-3.5 text-center shadow-inner shadow-indigo-500/15">
-              <p class="text-[11px] font-semibold text-indigo-200">{{ copy.visualTo }}</p>
-              <p class="mt-0.5 text-4xl font-bold tabular-nums tracking-tight text-white">4<span class="text-xl font-semibold text-orange-400">×</span></p>
-            </div>
-          </div>
-
-          <div class="space-y-2.5 border-t border-white/10 pt-4">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-slate-300">{{ copy.clarityLabel }}</span>
-              <span class="font-bold tabular-nums text-emerald-300">{{ copy.clarityValue }}</span>
-            </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800/90 p-0.5" aria-hidden="true">
-              <div class="h-full w-[94%] rounded-full bg-gradient-to-r from-[#4f46e5] via-indigo-400 to-[#059669]"></div>
-            </div>
-            <p class="text-xs font-medium text-slate-400">{{ copy.visualDetail }}</p>
-          </div>
-        </div>
-      </div>
+      <HeroIllustration />
     </header>
 
     <HddTopDealsSection />
