@@ -33,7 +33,7 @@ const products: Product[] = [
     highlightsTh: ['ภาพและวิดีโอ', 'ปรับภาพด้วย AI', '2x / 3x / 4x'],
   },
   {
-    name: 'Tools',
+    name: 'Tools Pro X',
     category: 'Android App',
     categoryTh: 'แอป Android',
     summary:
