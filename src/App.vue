@@ -16,13 +16,13 @@ initAnalytics()
 
 const pageMetadata = {
   en: {
-    '/': ['AI Upscaler · INTENIQUETIC', 'AI Upscaler by INTENIQUETIC — upscale images and video with AI, 2x to 4x, in seconds.'],
+    '/': ['INTENIQUETIC', 'Upscale media with AI, manage PDFs, and work with files on your device — software by INTENIQUETIC.'],
     '/port': ['Developer Hub · INTENIQUETIC', 'Explore projects, developer tools, and libraries by INTENIQUETIC.'],
     '/privacy': ['Privacy Policy · INTENIQUETIC', 'Learn how INTENIQUETIC handles information across its website and products.'],
     '/hdd': ['HDD & SSD Deals · INTENIQUETIC', 'Compare HDD and SSD deals across stores and regions.'],
   },
   th: {
-    '/': ['AI Upscaler · INTENIQUETIC', 'AI Upscaler จาก INTENIQUETIC ขยายภาพและวิดีโอด้วย AI ได้ 2x ถึง 4x ในไม่กี่วินาที'],
+    '/': ['INTENIQUETIC', 'ปรับภาพและวิดีโอด้วย AI จัดการ PDF และไฟล์บนอุปกรณ์ของคุณ โดยซอฟต์แวร์จาก INTENIQUETIC'],
     '/port': ['คลังโปรเจกต์ · INTENIQUETIC', 'สำรวจโปรเจกต์ เครื่องมือสำหรับนักพัฒนา และไลบรารีจาก INTENIQUETIC'],
     '/privacy': ['นโยบายความเป็นส่วนตัว · INTENIQUETIC', 'อ่านวิธีที่ INTENIQUETIC จัดการข้อมูลบนเว็บไซต์และผลิตภัณฑ์'],
     '/hdd': ['ดีล HDD และ SSD · INTENIQUETIC', 'เปรียบเทียบดีล HDD และ SSD จากร้านค้าและภูมิภาคต่าง ๆ'],
