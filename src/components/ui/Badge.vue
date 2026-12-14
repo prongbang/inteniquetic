@@ -4,7 +4,7 @@ import { computed } from 'vue'
 const props = withDefaults(
   defineProps<{
     label: string
-    tone?: 'neutral' | 'accent' | 'emerald' | 'sky' | 'amber'
+    tone?: 'neutral' | 'accent' | 'indigo' | 'coral' | 'emerald' | 'sky' | 'amber'
   }>(),
   { tone: 'neutral' },
 )
@@ -12,6 +12,9 @@ const props = withDefaults(
 const toneClasses = computed(() => {
   switch (props.tone) {
     case 'accent':
+    case 'indigo':
+      return 'border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300'
+    case 'coral':
       return 'border-orange-200 bg-orange-50 text-orange-800 dark:border-orange-800/70 dark:bg-orange-950/60 dark:text-orange-300'
     case 'emerald':
       return 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300'
@@ -20,7 +23,7 @@ const toneClasses = computed(() => {
     case 'amber':
       return 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/70 dark:bg-amber-950/60 dark:text-amber-300'
     default:
-      return 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-300'
+      return 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-300'
   }
 })
 </script>

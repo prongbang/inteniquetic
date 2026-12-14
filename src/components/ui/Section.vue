@@ -4,11 +4,11 @@ defineProps<{ title: string; description: string }>()
 
 <template>
   <section
-    class="animate-in fade-in slide-in-from-bottom-3 space-y-4 rounded-3xl border border-slate-200/80 bg-white/85 p-5 shadow-[0_12px_40px_-20px_rgba(15,23,42,0.35)] backdrop-blur duration-500 dark:border-slate-800/80 dark:bg-slate-900/75"
+    class="space-y-4 border-t border-slate-200/80 py-7 dark:border-slate-800/80"
   >
     <header>
-      <h2 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">{{ title }}</h2>
-      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ description }}</p>
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{{ title }}</h2>
+      <p class="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">{{ description }}</p>
     </header>
     <slot />
   </section>

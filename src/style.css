@@ -15,32 +15,46 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
-  overflow-x: clip;
 
-  --surface-canvas: #faf8f4;
+  --surface-canvas: #f8fafc;
   --surface-card: #ffffff;
-  --surface-subtle: #f3efe6;
-  --border-subtle: rgba(148, 163, 184, 0.28);
-  --accent-primary: #c2410c;
-  --accent-primary-hover: #ea580c;
+  --surface-subtle: #f1f5f9;
+  --border-subtle: rgba(148, 163, 184, 0.25);
+
+  --accent-brand: #4f46e5;
+  --accent-brand-hover: #4338ca;
+  --accent-primary: #ea580c;
+  --accent-primary-hover: #c2410c;
+  --accent-signal: #059669;
+  --focus-ring: #4f46e5;
 }
 
 .dark {
   color-scheme: dark;
 
-  --surface-canvas: #090e1a;
+  --surface-canvas: #090d16;
   --surface-card: #111827;
-  --surface-subtle: #182235;
+  --surface-subtle: #1e293b;
   --border-subtle: rgba(148, 163, 184, 0.16);
+
+  --accent-brand: #6366f1;
+  --accent-brand-hover: #818cf8;
   --accent-primary: #ea580c;
   --accent-primary-hover: #f97316;
+  --accent-signal: #10b981;
+  --focus-ring: #818cf8;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
   background-color: var(--surface-canvas);
-  overflow-x: clip;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 a,
@@ -49,12 +63,17 @@ button {
 }
 
 :focus-visible {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
   }
 }
 
