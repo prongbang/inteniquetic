@@ -71,6 +71,14 @@ function isStorageOffer(value: unknown): boolean {
   )
 }
 
+export async function fetchStorageDealsReport(): Promise<StorageDealsReport> {
+  const res = await fetch('/api/hdd-deals', { cache: 'no-store' })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  const payload: unknown = await res.json()
+  if (!isValidStorageDealsReport(payload)) throw new Error('Invalid storage deals report')
+  return payload
+}
+
 export function isValidStorageDealsReport(value: unknown): value is StorageDealsReport {
   return (
     isRecord(value) &&

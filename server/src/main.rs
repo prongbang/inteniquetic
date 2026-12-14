@@ -1,12 +1,14 @@
 mod tracker;
 
-use std::{env, net::SocketAddr, path::PathBuf};
+use std::{env, net::SocketAddr, path::PathBuf, sync::Arc};
 
 use axum::{
     Router,
-    extract::Request,
+    extract::{Request, State},
+    http::StatusCode,
     middleware::{self, Next},
-    response::Response,
+    response::{IntoResponse, Response},
+    routing::get,
 };
 use http::header::{self, HeaderName, HeaderValue};
 use tower::ServiceBuilder;
@@ -52,6 +54,96 @@ async fn security_headers(request: Request, next: Next) -> Response {
         ),
     );
     response
+}
+
+const MAX_DEALS_JSON_BYTES: u64 = 10 * 1024 * 1024;
+
+#[derive(Clone)]
+struct ApiState {
+    deals_path: Arc<PathBuf>,
+}
+
+fn resolve_deals_path(static_dir: &PathBuf) -> PathBuf {
+    if let Ok(explicit) = env::var("DEALS_JSON_PATH") {
+        if !explicit.trim().is_empty() {
+            return PathBuf::from(explicit);
+        }
+    }
+    let candidates = [
+        static_dir.join("data/hdd-deals.json"),
+        PathBuf::from("public/data/hdd-deals.json"),
+        PathBuf::from("../public/data/hdd-deals.json"),
+    ];
+    candidates
+        .into_iter()
+        .find(|p| p.is_file())
+        .unwrap_or_else(|| static_dir.join("data/hdd-deals.json"))
+}
+
+async fn api_health() -> impl IntoResponse {
+    (
+        StatusCode::OK,
+        [(header::CONTENT_TYPE, HeaderValue::from_static("application/json"))],
+        r#"{"status":"ok"}"#,
+    )
+}
+
+async fn api_hdd_deals(State(state): State<ApiState>) -> Response {
+    let meta = match tokio::fs::metadata(state.deals_path.as_ref()).await {
+        Ok(m) if m.is_file() && m.len() <= MAX_DEALS_JSON_BYTES => m,
+        Ok(m) => {
+            eprintln!("hdd-deals rejected: invalid file type or size ({} bytes)", m.len());
+            return (
+                StatusCode::SERVICE_UNAVAILABLE,
+                [(header::CONTENT_TYPE, HeaderValue::from_static("application/json"))],
+                r#"{"error":"deals unavailable"}"#,
+            )
+                .into_response();
+        }
+        Err(err) => {
+            eprintln!("hdd-deals metadata error: {err}");
+            return (
+                StatusCode::SERVICE_UNAVAILABLE,
+                [(header::CONTENT_TYPE, HeaderValue::from_static("application/json"))],
+                r#"{"error":"deals unavailable"}"#,
+            )
+                .into_response();
+        }
+    };
+    let _ = meta;
+
+    let bytes = match tokio::fs::read(state.deals_path.as_ref()).await {
+        Ok(b) => b,
+        Err(err) => {
+            eprintln!("hdd-deals read error: {err}");
+            return (
+                StatusCode::SERVICE_UNAVAILABLE,
+                [(header::CONTENT_TYPE, HeaderValue::from_static("application/json"))],
+                r#"{"error":"deals unavailable"}"#,
+            )
+                .into_response();
+        }
+    };
+
+    if serde_json::from_slice::<serde_json::Value>(&bytes).is_err() {
+        eprintln!("hdd-deals parse error: invalid JSON");
+        return (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            [(header::CONTENT_TYPE, HeaderValue::from_static("application/json"))],
+            r#"{"error":"deals unavailable"}"#,
+        )
+            .into_response();
+    }
+
+    (
+        StatusCode::OK,
+        [
+            (header::CONTENT_TYPE, HeaderValue::from_static("application/json")),
+            (header::CACHE_CONTROL, HeaderValue::from_static("no-store")),
+        ],
+        bytes,
+    )
+        .into_response()
 }
 
 #[tokio::main]
@@ -101,7 +193,15 @@ async fn main() {
         ))
         .service(ServeDir::new(&assets_dir));
 
+    let deals_path = resolve_deals_path(&static_dir);
+    let api_state = ApiState {
+        deals_path: Arc::new(deals_path),
+    };
+
     let app = Router::new()
+        .route("/api/health", get(api_health))
+        .route("/api/hdd-deals", get(api_hdd_deals))
+        .with_state(api_state)
         .nest_service("/assets", assets_service)
         .fallback_service(spa_service)
         .layer(CompressionLayer::new())
