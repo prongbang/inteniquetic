@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Check, Copy, ExternalLink, FileText, Image, Shield, Smartphone, Wrench } from '@lucide/vue'
+import { Check, Copy, ExternalLink, FileText, Image, Shield, ShieldCheck, Smartphone, Wrench } from '@lucide/vue'
 import type { Component } from 'vue'
 import Button from '@/components/ui/Button.vue'
 import { useLocale } from '@/composables/useLocale'
@@ -84,6 +84,20 @@ const products: Product[] = [
     iconTone: 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30',
     highlights: ['SwiftUI & UIKit', 'Apache 2.0', 'Free & open source'],
     highlightsTh: ['SwiftUI และ UIKit', 'Apache 2.0', 'ฟรีและโอเพนซอร์ส'],
+  },
+  {
+    name: 'screen_protector',
+    category: 'Flutter Library',
+    categoryTh: 'ไลบรารี Flutter',
+    summary:
+      'Flutter plugin for protecting sensitive app screens from screenshots and screen recording on iOS and Android.',
+    summaryTh:
+      'ปลั๊กอิน Flutter สำหรับปกป้องหน้าจอที่มีข้อมูลอ่อนไหวจากการจับภาพและบันทึกหน้าจอบน iOS และ Android',
+    url: 'https://github.com/prongbang/screen_protector',
+    icon: ShieldCheck,
+    iconTone: 'bg-teal-100 text-teal-700 ring-1 ring-teal-200/80 dark:bg-teal-500/15 dark:text-teal-300 dark:ring-teal-500/30',
+    highlights: ['iOS & Android', 'Screenshot block', 'Free & open source'],
+    highlightsTh: ['iOS และ Android', 'ป้องกันแคปหน้าจอ', 'ฟรีและโอเพนซอร์ส'],
   },
 ]
 
