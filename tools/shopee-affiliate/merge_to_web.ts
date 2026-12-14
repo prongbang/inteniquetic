@@ -5,6 +5,7 @@ const ROOT = path.resolve(import.meta.dir, "../..");
 const CATALOG_FILE = path.join(ROOT, "server/config/catalog.json");
 const SHOPEE_FILE = path.join(ROOT, "server/data/shopee_offers.json");
 const LAZADA_FILE = path.join(ROOT, "server/data/lazada_offers.json");
+const AMAZON_US_FILE = path.join(ROOT, "server/data/amazon_us_offers.json");
 const WEB_DEALS_FILE = path.join(ROOT, "public/data/hdd-deals.json");
 
 const THB_PER_USD = 34.0;
@@ -50,7 +51,8 @@ interface CatalogItem {
 interface SyncedOffer {
   part_number: string;
   title: string;
-  price_thb: number;
+  price_thb?: number;
+  price_usd?: number;
   product_url: string;
   affiliate_url: string;
   synced_at: string;
@@ -73,11 +75,18 @@ function main() {
     ? JSON.parse(fs.readFileSync(WEB_DEALS_FILE, "utf8"))
     : { generated_at: new Date().toISOString(), fx_source: "manual-fallback (34 THB/USD)", total_offers: 0, offers: [] };
 
+  const hasAmazonUsSync = fs.existsSync(AMAZON_US_FILE) && loadSynced(AMAZON_US_FILE).length > 0;
+
   const preservedOffers = (existingReport.offers || [])
-    .filter(
-      (o: { provider?: string }) =>
-        o.provider !== "shopee-playwright-sync" && o.provider !== "lazada-playwright-sync"
-    )
+    .filter((o: { provider?: string; store_name?: string }) => {
+      if (o.provider === "shopee-playwright-sync" || o.provider === "lazada-playwright-sync" || o.provider === "amazon-us-playwright-sync") {
+        return false;
+      }
+      if (hasAmazonUsSync && o.store_name === "Amazon US") {
+        return false;
+      }
+      return true;
+    })
     .map((o: { affiliate_url?: string }) =>
       o.affiliate_url ? { ...o, affiliate_url: applyAmazonTag(o.affiliate_url) } : o
     );
@@ -85,8 +94,9 @@ function main() {
   const syncedOffers: Record<string, unknown>[] = [];
 
   const sources = [
-    { file: SHOPEE_FILE, provider: "shopee-playwright-sync", store_name: "Shopee TH", promo_label: "Shopee Affiliate Deal" },
-    { file: LAZADA_FILE, provider: "lazada-playwright-sync", store_name: "Lazada TH", promo_label: "Lazada Affiliate Deal" },
+    { file: SHOPEE_FILE, provider: "shopee-playwright-sync", store_name: "Shopee TH", region: "TH", currency: "THB", promo_label: "Shopee Affiliate Deal" },
+    { file: LAZADA_FILE, provider: "lazada-playwright-sync", store_name: "Lazada TH", region: "TH", currency: "THB", promo_label: "Lazada Affiliate Deal" },
+    { file: AMAZON_US_FILE, provider: "amazon-us-playwright-sync", store_name: "Amazon US", region: "US", currency: "USD", promo_label: "Amazon US Affiliate" },
   ];
 
   for (const src of sources) {
@@ -94,7 +104,11 @@ function main() {
       const meta = byPart.get(item.part_number);
       if (!meta || !item.affiliate_url.startsWith("https://")) continue;
 
-      const priceUsd = Number((item.price_thb / THB_PER_USD).toFixed(2));
+      const isUsd = src.currency === "USD";
+      const priceLocal = isUsd ? (item.price_usd ?? 0) : (item.price_thb ?? 0);
+      if (priceLocal <= 0) continue;
+
+      const priceUsd = isUsd ? priceLocal : Number((priceLocal / THB_PER_USD).toFixed(2));
       const pricePerTbUsd = Number((priceUsd / Math.max(meta.capacity_tb, 0.1)).toFixed(2));
 
       syncedOffers.push({
@@ -112,9 +126,9 @@ function main() {
         highlight_th: meta.highlight_th ?? null,
         provider: src.provider,
         store_name: src.store_name,
-        region: "TH",
-        currency: "THB",
-        price_local: item.price_thb,
+        region: src.region,
+        currency: src.currency,
+        price_local: priceLocal,
         list_price_local: null,
         discount_pct: null,
         price_usd: priceUsd,
