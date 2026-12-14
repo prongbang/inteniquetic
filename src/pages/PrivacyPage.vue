@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { Mail, ShieldCheck } from '@lucide/vue'
 import { useLocale } from '@/composables/useLocale'
 
 const { locale } = useLocale()
@@ -42,29 +43,47 @@ const content = computed(() =>
 <template>
   <main class="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
     <article class="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <header class="border-b border-slate-200/80 bg-gradient-to-br from-orange-50/70 via-white to-amber-50/40 px-6 py-8 sm:px-10 sm:py-10 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-orange-950/20">
-        <p class="inline-flex items-center rounded-full border border-orange-200/80 bg-orange-100/80 px-3 py-1 text-xs font-bold tracking-[0.16em] text-orange-800 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-300">{{ content.legal }}</p>
+      <header class="border-b border-slate-200/80 bg-gradient-to-br from-indigo-50/90 via-white to-slate-50/80 px-6 py-8 sm:px-10 sm:py-10 dark:border-slate-800 dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-950/90">
+        <p class="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-100/75 px-3 py-1 text-xs font-bold tracking-[0.16em] text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+          <ShieldCheck :size="13" />
+          {{ content.legal }}
+        </p>
         <h1 class="mt-4 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">{{ content.title }}</h1>
-        <p class="mt-2.5 text-sm font-medium text-slate-500 dark:text-slate-400">{{ content.updated }}</p>
+        <p class="mt-2.5 text-sm font-medium tabular-nums text-slate-500 dark:text-slate-400">{{ content.updated }}</p>
         <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-300">{{ content.intro }}</p>
       </header>
+
       <div class="divide-y divide-slate-200/80 px-6 sm:px-10 dark:divide-slate-800">
         <section v-for="section in content.sections" :key="section.title" class="py-6 sm:py-7">
-          <h2 class="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-orange-600 dark:bg-orange-400" aria-hidden="true"></span>
+          <h2 class="flex items-center gap-3 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            <span class="h-4 w-1 shrink-0 rounded-full bg-[#4f46e5] dark:bg-indigo-400" aria-hidden="true"></span>
             {{ section.title }}
           </h2>
-          <div class="mt-3 space-y-3 pl-4.5">
+          <div class="mt-3 space-y-3 pl-4">
             <p v-for="line in section.body" :key="line" class="text-base leading-7 text-slate-600 dark:text-slate-300">{{ line }}</p>
           </div>
         </section>
       </div>
-      <section class="border-t border-orange-200/80 bg-gradient-to-r from-orange-50/80 to-amber-50/50 px-6 py-7 sm:px-10 dark:border-orange-900/60 dark:from-orange-950/30 dark:to-slate-900">
-        <h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">{{ content.contactTitle }}</h2>
-        <p class="mt-2 text-base leading-7 text-slate-600 dark:text-slate-300">
-          {{ content.contact }}
-          <a href="mailto:info@inteniquetic.com" class="font-semibold text-orange-700 underline decoration-orange-400 underline-offset-4 transition-colors hover:text-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 dark:text-orange-300 dark:hover:text-orange-200">info@inteniquetic.com</a>.
-        </p>
+
+      <section class="border-t border-indigo-200/70 bg-gradient-to-br from-indigo-50/75 via-white to-slate-50/80 px-6 py-7 sm:px-10 dark:border-indigo-900/50 dark:from-indigo-950/30 dark:via-slate-900 dark:to-slate-900">
+        <div class="flex flex-col gap-5 rounded-2xl border border-indigo-200/80 bg-white/90 p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-indigo-500/25 dark:bg-slate-950/60">
+          <div class="flex items-start gap-4">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 ring-1 ring-indigo-200/70 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/25">
+              <Mail :size="20" />
+            </div>
+            <div>
+              <h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">{{ content.contactTitle }}</h2>
+              <p class="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ content.contact }}</p>
+            </div>
+          </div>
+          <a
+            href="mailto:info@inteniquetic.com"
+            class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#4f46e5] px-4 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition-all hover:-translate-y-0.5 hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5] focus-visible:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:ring-offset-slate-950"
+          >
+            <Mail :size="15" />
+            info@inteniquetic.com
+          </a>
+        </div>
       </section>
     </article>
   </main>
