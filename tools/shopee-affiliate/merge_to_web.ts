@@ -9,6 +9,29 @@ const WEB_DEALS_FILE = path.join(ROOT, "public/data/hdd-deals.json");
 
 const THB_PER_USD = 34.0;
 
+const AMAZON_TAGS: Record<string, string | undefined> = {
+  "amazon.com": process.env.AMAZON_TAG_US || "techvaluepro-20",
+  "amazon.co.uk": process.env.AMAZON_TAG_UK,
+  "amazon.de": process.env.AMAZON_TAG_DE,
+  "amazon.co.jp": process.env.AMAZON_TAG_JP,
+};
+
+function applyAmazonTag(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase();
+    for (const [domain, tag] of Object.entries(AMAZON_TAGS)) {
+      if (tag && (host === domain || host.endsWith(`.${domain}`))) {
+        parsed.searchParams.set("tag", tag);
+        return parsed.toString();
+      }
+    }
+  } catch {
+    // ignore invalid URL
+  }
+  return rawUrl;
+}
+
 interface CatalogItem {
   part_number: string;
   drive_type: string;
@@ -50,10 +73,14 @@ function main() {
     ? JSON.parse(fs.readFileSync(WEB_DEALS_FILE, "utf8"))
     : { generated_at: new Date().toISOString(), fx_source: "manual-fallback (34 THB/USD)", total_offers: 0, offers: [] };
 
-  const preservedOffers = (existingReport.offers || []).filter(
-    (o: { provider?: string }) =>
-      o.provider !== "shopee-playwright-sync" && o.provider !== "lazada-playwright-sync"
-  );
+  const preservedOffers = (existingReport.offers || [])
+    .filter(
+      (o: { provider?: string }) =>
+        o.provider !== "shopee-playwright-sync" && o.provider !== "lazada-playwright-sync"
+    )
+    .map((o: { affiliate_url?: string }) =>
+      o.affiliate_url ? { ...o, affiliate_url: applyAmazonTag(o.affiliate_url) } : o
+    );
 
   const syncedOffers: Record<string, unknown>[] = [];
 
