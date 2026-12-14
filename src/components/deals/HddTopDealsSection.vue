@@ -10,6 +10,7 @@ import type { StorageOffer } from '@/types/storageDeals'
 
 const { locale } = useLocale()
 const offers = ref<StorageOffer[]>([])
+const generatedAt = ref<string>('')
 const loading = ref(true)
 const failed = ref(false)
 
@@ -20,6 +21,7 @@ const copy = computed(() =>
         title: 'ดีล HDD แนะนำ 4 รายการ',
         subtitle: 'เลือกรุ่นที่มีสินค้า พร้อมเรียงตามราคาต่อ TB ที่คุ้มที่สุด',
         bestValue: 'คุ้มที่สุด',
+        dataAsOf: 'ข้อมูล ณ วันที่',
         perTb: 'ต่อ TB',
         deal: 'ดูดีล',
         viewAll: 'ดูดีล HDD ทั้งหมด',
@@ -32,6 +34,7 @@ const copy = computed(() =>
         title: 'Top 4 HDD deals',
         subtitle: 'In-stock models ranked by the lowest price per TB.',
         bestValue: 'Best Value',
+        dataAsOf: 'Data as of',
         perTb: 'per TB',
         deal: 'View deal',
         viewAll: 'View all HDD deals',
@@ -59,10 +62,24 @@ onMounted(async () => {
   try {
     const payload = await fetchStorageDealsReport()
     offers.value = payload.offers
+    generatedAt.value = payload.generated_at
   } catch {
     failed.value = true
   } finally {
     loading.value = false
+  }
+})
+
+const asOfLabel = computed(() => {
+  if (!generatedAt.value) return ''
+  try {
+    return new Date(generatedAt.value).toLocaleDateString(locale.value === 'th' ? 'th-TH' : 'en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    })
+  } catch {
+    return generatedAt.value.slice(0, 10)
   }
 })
 
@@ -86,7 +103,12 @@ const flags: Record<string, string> = { US: '🇺🇸', TH: '🇹🇭', UK: '�
           <HardDrive :size="21" class="text-indigo-600 dark:text-indigo-400" />
           {{ copy.title }}
         </h2>
-        <p class="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{{ copy.subtitle }}</p>
+        <p class="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+          {{ copy.subtitle }}
+          <span v-if="asOfLabel" class="ml-1.5 inline-flex items-center rounded-full border border-slate-200/90 bg-slate-100/80 px-2.5 py-0.5 text-xs font-medium tabular-nums text-slate-600 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-300">
+            {{ copy.dataAsOf }} {{ asOfLabel }}
+          </span>
+        </p>
       </div>
       <AppLink
         to="/hdd"
