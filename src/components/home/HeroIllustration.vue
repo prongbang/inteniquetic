@@ -1,313 +1,149 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { FileText, ShieldCheck, Sparkles, Wrench } from '@lucide/vue'
 import { useLocale } from '@/composables/useLocale'
 
 const { locale } = useLocale()
 
-const labels = computed(() =>
+const copy = computed(() =>
   locale.value === 'th'
     ? {
-        aria: 'ภาพประกอบระบบนิเวศผลิตภัณฑ์ของ INTENIQUETIC',
-        centerTitle: 'ประมวลผลบนอุปกรณ์',
-        centerSub: 'ปลอดภัย · รวดเร็ว · ไม่ต้องมีบัญชี',
-        media: 'AI Upscaler',
-        files: 'Tools & PDF Pro X',
-        storage: 'ดีล HDD & SSD',
-        privacy: 'ScreenProtector',
+        aria: 'ภาพประกอบซอฟต์แวร์และไลบรารีจาก INTENIQUETIC',
+        hubTitle: 'ประมวลผลบนอุปกรณ์',
+        hubSub: 'ปลอดภัย · รวดเร็ว · ไม่ต้องมีบัญชี',
+        items: [
+          {
+            name: 'AI Upscaler',
+            meta: 'ขยายภาพ 2× – 4×',
+            icon: Sparkles,
+            tone: 'bg-indigo-100/90 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
+            bar: 'bg-indigo-600 dark:bg-indigo-400 w-3/4',
+          },
+          {
+            name: 'Tools Pro X',
+            meta: 'iOS · Mac · Android',
+            icon: Wrench,
+            tone: 'bg-amber-100/90 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
+            bar: 'bg-amber-500 dark:bg-amber-400 w-2/3',
+          },
+          {
+            name: 'PDF Pro X',
+            meta: 'จัดการ PDF ในเครื่อง',
+            icon: FileText,
+            tone: 'bg-rose-100/90 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
+            bar: 'bg-rose-600 dark:bg-rose-400 w-4/5',
+          },
+          {
+            name: 'ScreenProtector',
+            meta: 'Flutter · Swift Kit',
+            icon: ShieldCheck,
+            tone: 'bg-emerald-100/90 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+            bar: 'bg-emerald-600 dark:bg-emerald-400 w-5/6',
+          },
+        ],
       }
     : {
-        aria: 'Illustration of INTENIQUETIC product ecosystem',
-        centerTitle: 'On-Device Suite',
-        centerSub: 'Private · Fast · No Account',
-        media: 'AI Upscaler',
-        files: 'Tools & PDF Pro X',
-        storage: 'HDD & SSD Deals',
-        privacy: 'ScreenProtector',
+        aria: 'Illustration of INTENIQUETIC software and libraries',
+        hubTitle: 'On-Device Suite',
+        hubSub: 'Private · Fast · No Account',
+        items: [
+          {
+            name: 'AI Upscaler',
+            meta: '2× – 4× Media AI',
+            icon: Sparkles,
+            tone: 'bg-indigo-100/90 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
+            bar: 'bg-indigo-600 dark:bg-indigo-400 w-3/4',
+          },
+          {
+            name: 'Tools Pro X',
+            meta: 'iOS · Mac · Android',
+            icon: Wrench,
+            tone: 'bg-amber-100/90 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
+            bar: 'bg-amber-500 dark:bg-amber-400 w-2/3',
+          },
+          {
+            name: 'PDF Pro X',
+            meta: 'Local PDF Tools',
+            icon: FileText,
+            tone: 'bg-rose-100/90 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
+            bar: 'bg-rose-600 dark:bg-rose-400 w-4/5',
+          },
+          {
+            name: 'ScreenProtector',
+            meta: 'Flutter · Swift Kit',
+            icon: ShieldCheck,
+            tone: 'bg-emerald-100/90 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+            bar: 'bg-emerald-600 dark:bg-emerald-400 w-5/6',
+          },
+        ],
       },
 )
 </script>
 
 <template>
-  <figure class="relative mx-auto w-full max-w-md select-none">
-    <!-- Ambient backdrop -->
+  <figure class="relative mx-auto w-full max-w-md select-none" :aria-label="copy.aria">
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-indigo-500/15 via-transparent to-orange-500/15 blur-2xl dark:from-indigo-500/20 dark:to-orange-500/15"
+      class="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-indigo-500/15 via-transparent to-emerald-500/15 blur-2xl dark:from-indigo-500/20 dark:to-emerald-500/15"
     />
 
     <div
-      class="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-5 shadow-xl shadow-slate-900/5 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/85 dark:shadow-black/40 sm:p-6"
+      class="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-br from-slate-50/90 via-white to-indigo-50/50 p-5 shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/35 dark:shadow-black/40 sm:p-6"
     >
-      <svg
-        viewBox="0 0 400 340"
-        class="h-auto w-full"
-        role="img"
-        :aria-label="labels.aria"
-      >
-        <defs>
-          <pattern id="hero-dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.1" class="fill-slate-300/70 dark:fill-slate-700/70" />
-          </pattern>
+      <!-- Subtle dot grid -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 opacity-45 dark:opacity-25"
+        style="background-image: radial-gradient(rgba(100, 116, 139, 0.25) 1px, transparent 1px); background-size: 18px 18px"
+      />
 
-          <linearGradient id="hero-center-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#4f46e5" />
-            <stop offset="100%" stop-color="#2563eb" />
-          </linearGradient>
-
-          <linearGradient id="hero-line-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.55" />
-            <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.1" />
-          </linearGradient>
-
-          <linearGradient id="hero-line-orange" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ea580c" stop-opacity="0.55" />
-            <stop offset="100%" stop-color="#ea580c" stop-opacity="0.1" />
-          </linearGradient>
-
-          <linearGradient id="hero-line-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#059669" stop-opacity="0.55" />
-            <stop offset="100%" stop-color="#059669" stop-opacity="0.1" />
-          </linearGradient>
-        </defs>
-
-        <!-- Subtle dot grid canvas -->
-        <rect x="8" y="8" width="384" height="324" rx="20" fill="url(#hero-dot-grid)" />
-
-        <!-- Concentric orbital rings -->
-        <circle
-          cx="200"
-          cy="168"
-          r="122"
-          fill="none"
-          stroke-dasharray="4 6"
-          class="stroke-slate-300/80 dark:stroke-slate-700/80"
-          stroke-width="1.25"
-        />
-        <circle
-          cx="200"
-          cy="168"
-          r="76"
-          fill="none"
-          class="stroke-indigo-200/80 dark:stroke-indigo-500/20"
-          stroke-width="1.25"
-        />
-
-        <!-- Connector paths from center hub to 4 product nodes -->
-        <path
-          d="M 155 138 C 128 118, 118 98, 98 84"
-          fill="none"
-          stroke="url(#hero-line-indigo)"
-          stroke-width="2"
-          stroke-linecap="round"
-        />
-        <path
-          d="M 245 138 C 272 118, 282 98, 302 84"
-          fill="none"
-          stroke="url(#hero-line-orange)"
-          stroke-width="2"
-          stroke-linecap="round"
-        />
-        <path
-          d="M 155 198 C 128 218, 118 238, 98 252"
-          fill="none"
-          stroke="url(#hero-line-emerald)"
-          stroke-width="2"
-          stroke-linecap="round"
-        />
-        <path
-          d="M 245 198 C 272 218, 282 238, 302 252"
-          fill="none"
-          stroke="url(#hero-line-indigo)"
-          stroke-width="2"
-          stroke-linecap="round"
-        />
-
-        <!-- Node 1 (Top-Left): AI Upscaler / Media -->
-        <g transform="translate(16, 26)">
-          <rect
-            width="160"
-            height="68"
-            rx="16"
-            class="fill-white stroke-slate-200 dark:fill-slate-800/95 dark:stroke-slate-700"
-            stroke-width="1.25"
-          />
-          <rect x="12" y="14" width="40" height="40" rx="11" class="fill-indigo-50 dark:fill-indigo-500/15" />
-          <!-- Sparkle / frame icon -->
-          <path
-            d="M32 24 L34.2 30.2 L40.5 32.5 L34.2 34.8 L32 41 L29.8 34.8 L23.5 32.5 L29.8 30.2 Z"
-            class="fill-indigo-600 dark:fill-indigo-400"
-          />
-          <text
-            x="62"
-            y="32"
-            font-size="12"
-            font-weight="700"
-            class="fill-slate-900 dark:fill-slate-100"
-          >
-            {{ labels.media }}
-          </text>
-          <rect x="62" y="40" width="52" height="6" rx="3" class="fill-indigo-200 dark:fill-indigo-500/40" />
-          <rect x="62" y="40" width="34" height="6" rx="3" class="fill-indigo-600 dark:fill-indigo-400" />
-        </g>
-
-        <!-- Node 2 (Top-Right): Tools & PDF Pro X -->
-        <g transform="translate(224, 26)">
-          <rect
-            width="160"
-            height="68"
-            rx="16"
-            class="fill-white stroke-slate-200 dark:fill-slate-800/95 dark:stroke-slate-700"
-            stroke-width="1.25"
-          />
-          <rect x="12" y="14" width="40" height="40" rx="11" class="fill-amber-50 dark:fill-amber-500/15" />
-          <!-- Document + grid icon -->
-          <rect
-            x="23"
-            y="23"
-            width="18"
-            height="22"
-            rx="3.5"
-            fill="none"
-            class="stroke-amber-600 dark:stroke-amber-400"
-            stroke-width="2"
-          />
-          <line x1="27" y1="30" x2="37" y2="30" class="stroke-amber-600 dark:stroke-amber-400" stroke-width="2" stroke-linecap="round" />
-          <line x1="27" y1="35" x2="34" y2="35" class="stroke-amber-600 dark:stroke-amber-400" stroke-width="2" stroke-linecap="round" />
-          <text
-            x="62"
-            y="32"
-            font-size="11.5"
-            font-weight="700"
-            class="fill-slate-900 dark:fill-slate-100"
-          >
-            {{ labels.files }}
-          </text>
-          <rect x="62" y="40" width="20" height="6" rx="3" class="fill-amber-500/80 dark:fill-amber-400/80" />
-          <rect x="86" y="40" width="28" height="6" rx="3" class="fill-slate-200 dark:fill-slate-600" />
-        </g>
-
-        <!-- Node 3 (Bottom-Left): HDD & SSD Deals -->
-        <g transform="translate(16, 244)">
-          <rect
-            width="160"
-            height="68"
-            rx="16"
-            class="fill-white stroke-slate-200 dark:fill-slate-800/95 dark:stroke-slate-700"
-            stroke-width="1.25"
-          />
-          <rect x="12" y="14" width="40" height="40" rx="11" class="fill-orange-50 dark:fill-orange-500/15" />
-          <!-- Storage drive + trendline icon -->
-          <rect
-            x="21"
-            y="26"
-            width="22"
-            height="16"
-            rx="4"
-            fill="none"
-            class="stroke-orange-600 dark:stroke-orange-400"
-            stroke-width="2"
-          />
-          <circle cx="37" cy="34" r="2" class="fill-emerald-500" />
-          <line x1="25" y1="34" x2="31" y2="34" class="stroke-orange-600 dark:stroke-orange-400" stroke-width="2" stroke-linecap="round" />
-          <text
-            x="62"
-            y="32"
-            font-size="11.5"
-            font-weight="700"
-            class="fill-slate-900 dark:fill-slate-100"
-          >
-            {{ labels.storage }}
-          </text>
-          <!-- Mini price-drop sparkline -->
-          <path
-            d="M62 47 L76 42 L88 45 L104 38 L120 40"
-            fill="none"
-            class="stroke-emerald-600 dark:stroke-emerald-400"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </g>
-
-        <!-- Node 4 (Bottom-Right): ScreenProtector / Privacy -->
-        <g transform="translate(224, 244)">
-          <rect
-            width="160"
-            height="68"
-            rx="16"
-            class="fill-white stroke-slate-200 dark:fill-slate-800/95 dark:stroke-slate-700"
-            stroke-width="1.25"
-          />
-          <rect x="12" y="14" width="40" height="40" rx="11" class="fill-emerald-50 dark:fill-emerald-500/15" />
-          <!-- Shield icon -->
-          <path
-            d="M32 23 L40 26.5 V33 C40 38 36.5 41.8 32 43.5 C27.5 41.8 24 38 24 33 V26.5 Z"
-            fill="none"
-            class="stroke-emerald-600 dark:stroke-emerald-400"
-            stroke-width="2"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M29 33 L31.2 35.2 L35.5 30.8"
-            fill="none"
-            class="stroke-emerald-600 dark:stroke-emerald-400"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <text
-            x="62"
-            y="32"
-            font-size="11.5"
-            font-weight="700"
-            class="fill-slate-900 dark:fill-slate-100"
-          >
-            {{ labels.privacy }}
-          </text>
-          <rect x="62" y="40" width="44" height="6" rx="3" class="fill-emerald-200 dark:fill-emerald-500/35" />
-          <rect x="62" y="40" width="28" height="6" rx="3" class="fill-emerald-600 dark:fill-emerald-400" />
-        </g>
-
-        <!-- Center Hub Card -->
-        <g transform="translate(116, 126)">
-          <rect
-            width="168"
-            height="84"
-            rx="22"
-            class="fill-white stroke-indigo-200 dark:fill-slate-900 dark:stroke-indigo-500/40"
-            stroke-width="1.5"
-          />
-          <rect x="16" y="20" width="44" height="44" rx="14" fill="url(#hero-center-grad)" />
-          <text
-            x="38"
-            y="47"
-            text-anchor="middle"
-            font-size="17"
-            font-weight="800"
-            fill="#ffffff"
+      <div class="relative flex flex-col gap-4">
+        <!-- Center Hub -->
+        <div
+          class="flex items-center gap-3.5 rounded-2xl border border-indigo-200/80 bg-white/95 p-4 shadow-sm dark:border-indigo-500/30 dark:bg-slate-950/75"
+        >
+          <div
+            class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#4f46e5] to-blue-600 text-base font-extrabold tracking-tight text-white shadow-sm shadow-indigo-600/25"
           >
             i.
-          </text>
-          <text
-            x="72"
-            y="38"
-            font-size="12.5"
-            font-weight="700"
-            class="fill-slate-950 dark:fill-white"
+          </div>
+          <div class="min-w-0">
+            <p class="truncate text-sm font-bold text-slate-950 dark:text-white">{{ copy.hubTitle }}</p>
+            <p class="mt-0.5 truncate text-xs font-medium text-slate-500 dark:text-slate-400">{{ copy.hubSub }}</p>
+          </div>
+          <span
+            aria-hidden="true"
+            class="ml-auto h-2 w-2 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15"
+          />
+        </div>
+
+        <!-- Connector stem -->
+        <div aria-hidden="true" class="mx-auto flex h-4 w-full items-center justify-center">
+          <div class="h-full w-px bg-gradient-to-b from-indigo-300 to-slate-200 dark:from-indigo-500/50 dark:to-slate-700" />
+        </div>
+
+        <!-- 2x2 Software Product Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <div
+            v-for="item in copy.items"
+            :key="item.name"
+            class="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-950/65"
           >
-            {{ labels.centerTitle }}
-          </text>
-          <text
-            x="72"
-            y="55"
-            font-size="10"
-            font-weight="500"
-            class="fill-slate-500 dark:fill-slate-400"
-          >
-            {{ labels.centerSub }}
-          </text>
-        </g>
-      </svg>
+            <div class="flex items-center gap-2.5">
+              <div :class="['grid h-9 w-9 shrink-0 place-items-center rounded-xl', item.tone]">
+                <component :is="item.icon" :size="17" :stroke-width="2" />
+              </div>
+              <div class="min-w-0">
+                <p class="truncate text-xs font-bold text-slate-900 dark:text-slate-100">{{ item.name }}</p>
+                <p class="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{{ item.meta }}</p>
+              </div>
+            </div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800" aria-hidden="true">
+              <div :class="['h-full rounded-full', item.bar]" />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </figure>
 </template>
