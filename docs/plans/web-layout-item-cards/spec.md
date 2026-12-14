@@ -2,7 +2,7 @@
 
 ## Intent
 
-Make the three product-discovery routes easier to scan and make their item cards look like parts of one site. The site already has a warm neutral background and orange accent. Continue that direction with less decoration and stronger content hierarchy.
+Make every route easier to scan and make product, project, and deal items feel like parts of one site. The site already has a warm neutral background and orange accent. Continue that direction with less decoration and stronger content hierarchy. Present the privacy policy as a readable document rather than a stack of unrelated cards.
 
 ## Goals
 
@@ -15,16 +15,16 @@ Make the three product-discovery routes easier to scan and make their item cards
 
 - Do not redesign the brand, replace the current palette, add animation, install dependencies, or introduce a shared generic card component.
 - Do not change product/deal content, URLs, ranking, search, filters, sorting, region detection, tracking, copy/open behavior, or routes.
-- Do not change the privacy page or privacy-policy claims in this workstream.
+- Do not change privacy-policy wording or claims in this workstream.
 
 ## Approaches
 
 | Approach | Shape | Trade-off |
 |---|---|---|
-| A. Editorial cards (recommended, pending user approval) | Warm neutral surfaces, a restrained orange accent, clear section typography, and moderately spacious cards with one obvious action. | Easier to read and feels less templated; fewer items fit above the fold. |
+| A. Editorial cards (approved) | Warm neutral surfaces, a restrained orange accent, clear section typography, and moderately spacious cards with one obvious action. | Easier to read and feels less templated; fewer items fit above the fold. |
 | B. Compact catalog | Smaller cards, shorter summaries, tighter rows, and more visible items per viewport. | Better for scanning many links; less room for clear item differences and Thai descriptions. |
 
-Do not treat A as approved until the user explicitly reviews this spec. If they choose B or revise A, update this spec and its task files before implementation.
+The user approved A earlier and expanded the scope to all website routes. If they revise A, update this spec and its task files before implementation.
 
 ## Visual Rules
 
@@ -33,6 +33,7 @@ Do not treat A as approved until the user explicitly reviews this spec. If they 
 - Avoid a card nested inside another card. A section group should use a heading, divider/spacing, and its item grid; cards belong to the items themselves.
 - Align section title and description with their item grid. Counts and controls are secondary and must not compete with the title or primary action.
 - Preserve visible keyboard focus, readable contrast in both themes, and touch targets of at least 44px for primary interactive controls.
+- Keep the shared navigation usable on narrow screens, show the current route clearly, and keep every existing destination available.
 
 ## Page Structure
 
@@ -46,7 +47,11 @@ Keep the current order: page introduction and filters, built products, highlight
 
 ### HDD deals `/hdd`
 
-Keep exactly one page-level `h1`. Retain a concise introduction, region context, spotlight deals, search/filter controls, result count, and offer list. The inner `StorageDealsSection` must not repeat the page title as a competing hero; keep its update/FX metadata and use a lower-level section heading where needed.
+Keep exactly one page-level `h1`. Retain a concise introduction, region context, search/filter controls, result count, offer list, and spotlight deals. The inner `StorageDealsSection` must not repeat the page title as a competing hero; keep update/FX metadata beside the region context and keep secondary spotlight picks after the current results.
+
+### Privacy `/privacy`
+
+Keep the existing page title, update date, section order, policy statements, and contact details. Present the policy as one readable document with clear section headings and dividers; keep the contact block visually distinct. Use comfortable long-form type size and line-height for both locales.
 
 ## Card Content Hierarchy
 
@@ -58,11 +63,11 @@ Cards may differ in content arrangement when the data requires it. Consistency c
 
 ## Acceptance Criteria
 
-1. The Home, Developer Hub, and HDD routes each have a visible hierarchy from page introduction to section headings to item grids.
+1. Home, Developer Hub, and HDD each have a visible hierarchy from page introduction to section headings to item grids; Privacy has a clear document hierarchy and comfortable long-form reading measure.
 2. `/hdd` has one page-level `h1`; no repeated large hero delays the filters and offer list.
 3. Product, project, and HDD cards share the specified visual fundamentals while prioritizing their different content.
 4. No primary product/project title, drive model, capacity, or primary price is clipped or truncated at the checked widths.
-5. Thai and English layouts preserve their current copy; filters, counts, labels, and actions remain usable.
+5. Thai and English layouts preserve their current copy; privacy statements and claims are unchanged; filters, counts, labels, and actions remain usable.
 6. All route, data, and action behavior remains unchanged.
 
 ## Security Assessment

@@ -1,14 +1,14 @@
 # Web Layout and Item Card Refresh
 
-**Status:** Awaiting user review. Do not edit application source until the user approves `spec.md` and selects an execution method.
+**Status:** In progress. The user approved the editorial direction and subagent-driven execution earlier, then expanded scope to every website route, including HDD and Privacy.
 
-**Goal:** Improve visual hierarchy on Home, Developer Hub, and HDD pages. Make product, project, and deal cards feel related while keeping the information and actions specific to each item type.
+**Goal:** Redesign all four routes (`/`, `/port`, `/hdd`, `/privacy`) as one coherent site. Make product, project, and deal items feel related while keeping each page's content and actions clear.
 
 **Architecture:** Keep the existing Vue pages and component boundaries. Use one restrained editorial visual language with distinct card layouts for each content type. Do not add dependencies or a generic card abstraction.
 
 **Tech stack:** Vue 3, TypeScript, Vite, Tailwind CSS.
 
-**Spec:** [`spec.md`](spec.md). This is a proposed design based on the user's request; the editorial direction is not yet approved.
+**Spec:** [`spec.md`](spec.md). The user approved the editorial direction; the user's latest request adds the Privacy route.
 
 ## Start Here
 
@@ -19,27 +19,29 @@
 
 ## Scope
 
-- In scope: visual hierarchy and responsive layout on `/`, `/port`, and `/hdd`; product, project, and HDD offer cards; headings, spacing, filters, and card actions' placement.
-- Out of scope: privacy-policy content, route behavior, data schemas, deal ranking/filter logic, copy/localization content, analytics, affiliate destinations/tracking, clipboard/open behavior, dependencies, and global redesign beyond the listed UI surfaces.
+- In scope: visual hierarchy and responsive layout on `/`, `/port`, `/hdd`, and `/privacy`; product, project, and HDD offer cards; legal document readability; headings, spacing, filters, and action placement.
+- Out of scope: privacy-policy wording/claims, route behavior, data schemas, deal ranking/filter logic, copy/localization content, analytics, affiliate destinations/tracking, clipboard/open behavior, dependencies, and redesign beyond the listed UI surfaces.
 
 ## Global Constraints
 
-- Preserve Thai and English copy and all existing content. Reorder or restyle existing information only.
+- Preserve Thai and English copy and all existing content, including every privacy-policy statement. Reorder or restyle existing information only.
 - Preserve routes, filters, sorting, region detection, data validation, loading/error/empty states, affiliate tracking, clipboard actions, and outbound links.
 - Preserve existing edits listed in Start Here. Do not modify `src/style.css` unless the user approves an explicit scope change.
-- Do not add or run automated tests unless requested. Run the existing build once in Task 03 and manually inspect rendered UI as specified there.
+- Do not add or run automated tests unless requested. Run the existing build once in Task 04 and manually inspect rendered UI as specified there.
 - Use real browser screenshots as evidence; never use placeholder image links. Record routes, locales, viewports, and any unchecked states.
 
 ## Security
 
-- **Application data and actions:** Visual-only edits must preserve deal validation, Vue text interpolation, routes, external link destinations/attributes, affiliate tracking, and clipboard behavior. These application boundaries are not changed by the planned work.
-- **Preview network surface:** The user previously requested access by IP on port 5174. Use the already-running preview on that port if its current binding is available; do not widen its host binding, change firewall rules, or expose another interface. A LAN-accessible Vite server can receive requests from other devices on that network and serve development resources. Do not expose secrets or unrelated files; if the existing listener is unavailable or its binding needs to change, stop and report that blocker rather than widening exposure.
-- Task 03 includes a focused, read-only `security-audit` review of the existing Vite configuration/invocation and the implementation diff before completion. If data handling, link behavior, or network exposure changes, update this assessment first.
+- **Application data and actions:** HDD JSON, external deal destinations, and clipboard actions are existing boundaries. Relevant attack classes include HTML/attribute injection and deceptive link destinations. Preserve `isValidStorageDealsReport`, Vue text interpolation, exact destinations and `rel` attributes, affiliate tracking, and clipboard behavior; this work is visual-only.
+- **Preview network surface:** The user requested IP access on port 5174 and the existing Vite server is already reachable there. Other LAN devices can request development resources. Keep the current process, port, and binding unchanged; do not alter firewall rules, add listeners, or expose another interface.
+- No new authentication, input parsing, data isolation, secrets/config, dependency, or process-spawning boundary is introduced.
+- Task 04 includes a focused, read-only `security-audit` review of the existing Vite configuration/invocation and the implementation diff before completion. If data handling, link behavior, or network exposure changes, update this assessment first.
 
 ## Task Status
 
 | ID | Task | Status | Depends on |
 |---|---|---|---|
-| 01 | [Home and Developer Hub layout/cards](queue/task-01-home-port-layout.md) | queue | — |
-| 02 | [HDD layout/deal cards](queue/task-02-hdd-layout-cards.md) | queue | 01 |
-| 03 | [Integrated build and visual review](queue/task-03-responsive-visual-review.md) | queue | 01, 02 |
+| 01 | [Home and Developer Hub layout/cards](queue/task-01-home-port-layout.md) | in progress | — |
+| 02 | [HDD layout/deal cards](queue/task-02-hdd-layout-cards.md) | in progress | 01 |
+| 03 | [Privacy page layout](queue/task-03-privacy-page-layout.md) | in progress | 01 |
+| 04 | [Integrated build and visual review](queue/task-04-responsive-visual-review.md) | in progress | 01, 02, 03 |
